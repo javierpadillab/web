@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../utils';
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Textos propios de Javier Padilla Bernáldez.">
+  <section class="page">
+    <h1>Blog</h1>
+    <p class="lead">Textos propios. También puedes seguirlos por <a href="/rss.xml">RSS</a>.</p>
+    <PostList items={posts} base="/blog/" />
+  </section>
+</BaseLayout>

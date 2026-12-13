@@ -1,0 +1,15 @@
+---
+import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
+const year = new Date().getFullYear();
+const links = SOCIAL_LINKS.filter((l) => l.url);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {SITE_TITLE}</p>
+    <ul class="footer-links">
+      {links.map(({ label, url }) => <li><a href={url} rel="me noopener">{label}</a></li>)}
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  items: CollectionEntry<'blog'>[] | CollectionEntry<'proyectos'>[];
+  base: '/blog/' | '/proyectos/';
+  headingLevel?: 'h2' | 'h3';
+}
+const { items, base, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+
+<ul class="entry-list">
+  {
+    items.map((item) => (
+      <li class="entry">
+        <H class="entry-title">
+          <a href={`${base}${item.id}/`}>{item.data.title}</a>
+        </H>
+        <p class="entry-meta">
+          <FormattedDate date={item.data.pubDate} />
+          {item.data.tags.length > 0 && <span> · {item.data.tags.join(', ')}</span>}
+        </p>
+        <p class="entry-desc">{item.data.description}</p>
+      </li>
+    ))
+  }
+</ul>
