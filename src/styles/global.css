@@ -141,3 +141,9 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   a, .button { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
 }
+
+/* Sobre mí */
+.cv-list { list-style: none; padding: 0; margin: 0; }
+.cv-list li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 1.25rem; padding-block: 0.6rem; border-bottom: 1px solid var(--border); }
+.cv-date { font-family: var(--font-sans); font-size: 0.9rem; color: var(--muted); padding-top: 0.2rem; }
+@media (max-width: 560px) { .cv-list li { grid-template-columns: 1fr; } }
