@@ -1,7 +1,7 @@
 # padillabernaldez.com
 
 Web personal de Javier Padilla Bernáldez, hecha con [Astro](https://astro.build) (sitio estático) y
-publicada en Cloudflare Pages.
+publicada en Cloudflare Workers.
 
 ## Qué hay
 
@@ -43,25 +43,30 @@ Los proyectos funcionan igual, en `src/content/proyectos/`. Además admiten `lin
 al proyecto publicado) y `featured: true` (aparece destacado en la portada). Con `draft: true` un texto
 o proyecto queda como borrador y no se publica.
 
-## Primera puesta en marcha en Cloudflare Pages
+## Primera puesta en marcha en Cloudflare
 
-1. Entra en el [panel de Cloudflare](https://dash.cloudflare.com) y ve a **Workers & Pages**.
-2. Pulsa **Create** (Crear), elige la pestaña **Pages** y luego **Connect to Git** (Importar un
-   repositorio existente).
-3. Conecta tu cuenta de GitHub, autoriza el acceso al repositorio `javierpadillab/web` y selecciónalo.
-4. En la configuración de compilación pon:
-   - **Production branch**: `main`
-   - **Framework preset**: `Astro`
+La web se publica como un *Worker* de Cloudflare con recursos estáticos (la configuración está en
+`wrangler.jsonc`).
+
+1. Entra en el [panel de Cloudflare](https://dash.cloudflare.com) y ve a **Workers & Pages** (en el
+   menú de la izquierda, dentro de **Compute**).
+2. Pulsa **Create application** y elige **Import a repository** (o **Continue with GitHub**). Conecta
+   tu cuenta de GitHub y selecciona el repositorio `javierpadillab/web`.
+3. En la pantalla **Set up your application** rellena:
+   - **Project name**: `web` (tiene que coincidir con `name` en `wrangler.jsonc`).
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-   - En **Environment variables** añade `NODE_VERSION` = `22` (Astro necesita Node 22 o superior).
-5. Pulsa **Save and Deploy**. En un par de minutos la web estará en una dirección del tipo
-   `https://<nombre-del-proyecto>.pages.dev`.
-6. Dominio propio: dentro del proyecto de Pages ve a **Custom domains → Set up a custom domain**,
-   escribe `padillabernaldez.com` y confirma. Como el dominio ya está en Cloudflare, los registros DNS
-   se crean solos. Repite el paso con `www.padillabernaldez.com` si quieres que también funcione con
-   `www`.
-7. El certificado HTTPS se activa automáticamente (puede tardar unos minutos).
+   - **Deploy command**: `npx wrangler deploy`
+   - Si aparece **Advanced settings**: deja **Path** en `/` y, en las variables de compilación
+     (*Build variables*), puedes añadir `NODE_VERSION` = `22` (no es imprescindible: el archivo
+     `.node-version` ya lo indica).
+
+   No hay que poner "directorio de salida": ya está indicado en `wrangler.jsonc` (`./dist`).
+4. Pulsa **Create and deploy** / **Deploy**. En un par de minutos la web estará en una dirección del
+   tipo `https://web.<tu-subdominio>.workers.dev`.
+5. Dominio propio: entra en el Worker, ve a **Settings → Domains & Routes → Add → Custom domain**,
+   escribe `padillabernaldez.com` y confirma. Como el dominio ya está en Cloudflare, el DNS y el
+   certificado HTTPS se crean solos. Repite con `www.padillabernaldez.com` si quieres que también
+   funcione con `www`.
 
 A partir de ahí, cada cambio que se guarde en la rama `main` se publica solo.
 
