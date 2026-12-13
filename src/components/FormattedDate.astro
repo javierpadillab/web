@@ -1,7 +1,9 @@
 ---
 import { formatDate, isoDate } from '../utils';
+import { LOCALES, langFromPath } from '../i18n';
 interface Props { date: Date }
 const { date } = Astro.props;
+const locale = LOCALES[langFromPath(Astro.url.pathname)].date;
 ---
 
-<time datetime={isoDate(date)}>{formatDate(date)}</time>
+<time datetime={isoDate(date)}>{formatDate(date, locale)}</time>

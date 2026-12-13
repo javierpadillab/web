@@ -2,7 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_LANG } from '../consts';
+import { LOCALES, UI, langFromPath } from '../i18n';
 
 interface Props {
   title?: string;
@@ -11,15 +11,16 @@ interface Props {
   publishedTime?: Date;
 }
 const props = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang={SITE_LANG}>
+<html lang={LOCALES[lang].html}>
   <head>
     <BaseHead {...props} />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{UI[lang].skip}</a>
     <Header />
     <main id="contenido" class="container">
       <slot />

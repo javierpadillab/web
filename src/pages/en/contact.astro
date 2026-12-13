@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, SOCIAL_LINKS, SUBSTACK } from '../../consts';
+const links = SOCIAL_LINKS.filter((l) => l.url);
+---
+
+<BaseLayout title="Contact" description="How to get in touch with Javier Padilla Bernáldez.">
+  <section class="page">
+    <h1>Contact</h1>
+    <p class="lead">Would you like to get in touch? Drop me a line.</p>
+
+    <p class="contact-email">
+      <a class="button" href={`mailto:${CONTACT_EMAIL}`}>Send an email</a>
+      <span>{CONTACT_EMAIL}</span>
+    </p>
+
+    <h2>Social media</h2>
+    <ul class="social-list">
+      {
+        links.map(({ label, handle, url }) => (
+          <li>
+            <span class="social-label">{label}</span> <a href={url} rel="me noopener">{handle || url}</a>
+          </li>
+        ))
+      }
+      <li>
+        <span class="social-label">Substack</span> <a href={SUBSTACK.url} hreflang="es">{SUBSTACK.name}</a> (in Spanish)
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

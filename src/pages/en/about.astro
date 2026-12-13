@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const career = [
+  { date: '2023-present', role: 'Secretary of State for Health', place: 'Ministry of Health, Spain' },
+  { date: '2025-present', role: 'Member of the Global Council on Inequality, AIDS and Pandemics', place: '' },
+  { date: '2021-2023', role: 'Member of Parliament', place: 'Madrid Regional Assembly' },
+  { date: '2020-2021', role: 'COVID-19 Advisory and Monitoring Committee', place: 'Principality of Asturias' },
+  { date: '2017-2019', role: 'Health policy adviser', place: 'Spanish Congress of Deputies' },
+  { date: '2015-2023', role: 'Academic collaborator', place: 'Andalusian School of Public Health, Fundación Gaspar Casal and University of Manresa, among others' },
+  { date: '2015-2016', role: 'Public health consultant for the WHO Integrated Care Platform', place: 'Andalusian School of Public Health' },
+  { date: '2013-2015', role: 'Resident in Preventive Medicine and Public Health', place: '' },
+  { date: '2008-2012 and 2016-2021', role: 'Family physician', place: 'Primary care' },
+];
+
+const education = [
+  { date: '2020-2022', title: 'Master in Philosophy for Contemporary Challenges', school: 'Universitat Oberta de Catalunya' },
+  { date: '2013-2014', title: 'Master in Public Health and Health Management', school: 'Universitat Pompeu Fabra' },
+  { date: '2011-2012', title: 'Master in Health Economics and Pharmacoeconomics', school: 'Universitat Pompeu Fabra' },
+  { date: '2008-2012', title: 'Specialty in Family and Community Medicine', school: '' },
+  { date: '2001-2007', title: 'Degree in Medicine', school: 'Universidad Autónoma de Madrid' },
+];
+
+const publications = [
+  {
+    ref: 'Garcia-Iglesias J, Kenworthy N, Mbali M, Padilla Bernáldez J, Perez J. "Beyond the ‘End of AIDS’: What comes after 2030?". Global Public Health, 2026.',
+    doi: '10.1080/17441692.2026.2677265',
+  },
+  {
+    ref: 'Legido-Quigley H, et al. "Towards an equitable people-centred health system for Spain". The Lancet, 2024.',
+    doi: '10.1016/S0140-6736(23)01858-5',
+  },
+  {
+    ref: 'Bilal U, Gullón P, Padilla-Bernáldez J. "Epidemiologic evidence on the role of hospitality venues in the transmission of COVID-19: a rapid review of the literature" (in Spanish). Gaceta Sanitaria, 2022.',
+    doi: '10.1016/j.gaceta.2021.03.004',
+  },
+  {
+    ref: 'Hortal-Carmona J, Padilla-Bernáldez J, et al. "Efficiency is not enough. Ethical analysis and recommendations for the allocation of scarce resources in a pandemic situation" (in Spanish). Gaceta Sanitaria, 2021.',
+    doi: '10.1016/j.gaceta.2020.07.006',
+  },
+];
+---
+
+<BaseLayout title="About" description="Family physician, public health and health policy expert.">
+  <article class="prose page">
+    <h1>About me</h1>
+    <p class="lead">I'm a family physician and an expert in public health and health policy.</p>
+    <p>
+      I have spent a large part of my career in primary care consulting rooms, and the rest thinking
+      about how the policies that make a health system fairer are designed, funded and defended. I am
+      especially interested in public health, pharmaceutical policy, access to medicines and health
+      equity.
+    </p>
+    <p>
+      I have been a Member of the Madrid Regional Assembly, a health policy adviser in the Spanish
+      Congress and Secretary of State for Health, a period in which I devoted much of my work to
+      public health policy, access to medicines and trying to make domestic policies consistent with
+      global ones. Always with a focus on equity and universality. Since 2025 I have been a member of
+      the Global Council on Inequality, AIDS and Pandemics.
+    </p>
+    <p>
+      Every week I write <a href="https://agranescala.substack.com" hreflang="es">A gran escala</a>,
+      my newsletter (in Spanish) on public health and politics. On this site I also collect the
+      projects and reports I work on, many of them made with the help of artificial intelligence.
+    </p>
+
+    <h2>Career</h2>
+    <ul class="cv-list">
+      {
+        career.map(({ date, role, place }) => (
+          <li>
+            <span class="cv-date">{date}</span>
+            <span>
+              <strong>{role}</strong>
+              {place && <>. {place}</>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Education</h2>
+    <ul class="cv-list">
+      {
+        education.map(({ date, title, school }) => (
+          <li>
+            <span class="cv-date">{date}</span>
+            <span>
+              <strong>{title}</strong>
+              {school && <>. {school}</>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Selected publications</h2>
+    <ul>
+      {
+        publications.map(({ ref, doi }) => (
+          <li>
+            {ref} <a href={`https://doi.org/${doi}`}>doi:{doi}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Languages</h2>
+    <p>Spanish (native), English (C1) and French (intermediate).</p>
+
+    <p><a class="button" href="/en/contact/">Get in touch</a></p>
+  </article>
+</BaseLayout>
