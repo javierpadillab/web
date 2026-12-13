@@ -7,31 +7,36 @@ publicada en Cloudflare Workers.
 
 | Sección | Dónde se edita |
 | --- | --- |
-| Inicio | `src/pages/index.astro` |
-| Blog | un archivo `.md` o `.mdx` por texto en `src/content/blog/` |
+| Inicio (últimos textos de Substack + proyectos) | `src/pages/index.astro` |
 | Proyectos | un archivo `.md` o `.mdx` por proyecto en `src/content/proyectos/` |
 | Sobre mí | `src/pages/sobre-mi.astro` |
-| Contacto | `src/pages/contacto.astro` (formulario de Formspree) |
-| Nombre, descripción, redes, menú | `src/consts.ts` |
+| Contacto (correo y redes) | `src/pages/contacto.astro` |
+| Nombre, correo, Substack, redes y menú | `src/consts.ts` |
 | Colores y tipografía | `src/styles/global.css` |
 
-Se generan solos: RSS (`/rss.xml`), mapa del sitio (`/sitemap-index.xml`), etiquetas SEO y para redes
-sociales en cada página.
+Los textos se publican en [A gran escala](https://agranescala.substack.com) (Substack). La portada
+lee su feed al compilar y muestra los cuatro últimos. Las direcciones antiguas `/blog/` redirigen a
+Substack (`public/_redirects`).
 
-## Publicar un texto nuevo
+Se generan solos: mapa del sitio (`/sitemap-index.xml`) y etiquetas SEO y para redes sociales en cada
+página.
+
+## Añadir un proyecto
 
 Lo más sencillo, sin instalar nada, es hacerlo desde la web de GitHub:
 
-1. Entra en la carpeta `src/content/blog/` del repositorio y pulsa **Add file → Create new file**.
-2. Ponle un nombre como `mi-texto.md` (será la dirección `padillabernaldez.com/blog/mi-texto/`).
+1. Entra en la carpeta `src/content/proyectos/` del repositorio y pulsa **Add file → Create new file**.
+2. Ponle un nombre como `mi-proyecto.md` (será la dirección `padillabernaldez.com/proyectos/mi-proyecto/`).
 3. Empieza el archivo con esta cabecera y escribe el texto debajo en Markdown:
 
    ```md
    ---
-   title: 'Título del texto'
-   description: 'Una o dos frases que resumen el texto.'
+   title: 'Título del proyecto'
+   description: 'Una o dos frases que lo resumen.'
    pubDate: 2026-12-13
-   tags: ['salud']
+   tags: ['Ministerio de Sanidad', 'hecho con Claude']
+   link: 'https://…'   # opcional: enlace al proyecto publicado
+   featured: true      # opcional: aparece destacado en la portada
    ---
 
    Aquí empieza el texto…
@@ -39,9 +44,21 @@ Lo más sencillo, sin instalar nada, es hacerlo desde la web de GitHub:
 
 4. Pulsa **Commit changes**. Cloudflare publicará la web actualizada en uno o dos minutos.
 
-Los proyectos funcionan igual, en `src/content/proyectos/`. Además admiten `link: 'https://…'` (enlace
-al proyecto publicado) y `featured: true` (aparece destacado en la portada). Con `draft: true` un texto
-o proyecto queda como borrador y no se publica.
+Con `draft: true` un proyecto queda como borrador y no se publica.
+
+## Actualización diaria de los textos de Substack
+
+La web es estática: la lista de textos de Substack se actualiza cada vez que se compila. Para que se
+compile sola una vez al día hay una tarea programada en `.github/workflows/actualizar-portada.yml`.
+Para activarla (solo una vez):
+
+1. En Cloudflare, entra en el Worker `web` → **Settings → Builds → Deploy Hooks**. Ponle un nombre
+   (p. ej. `diario`), elige la rama `main` y pulsa **Create**. Copia la dirección que aparece.
+2. En GitHub, entra en el repositorio → **Settings → Secrets and variables → Actions → New repository
+   secret**. Nombre: `CLOUDFLARE_DEPLOY_HOOK`. Valor: la dirección copiada. Guarda.
+
+Desde ese momento la web se recompila todos los días a las 7:00 (hora peninsular en invierno). También
+puedes lanzarla a mano en GitHub → **Actions → Actualizar portada → Run workflow**.
 
 ## Primera puesta en marcha en Cloudflare
 
@@ -69,16 +86,6 @@ La web se publica como un *Worker* de Cloudflare con recursos estáticos (la con
    funcione con `www`.
 
 A partir de ahí, cada cambio que se guarde en la rama `main` se publica solo.
-
-## Activar el formulario de contacto
-
-1. Crea una cuenta gratuita en [formspree.io](https://formspree.io) y un formulario nuevo, indicando el
-   correo donde quieres recibir los mensajes (no se publica en la web).
-2. Formspree te dará una dirección como `https://formspree.io/f/xyzabcd`. Copia el final (`xyzabcd`).
-3. Pégalo en `FORMSPREE_ID` dentro de `src/consts.ts` y guarda. Hasta entonces la página de contacto
-   muestra un aviso en lugar del formulario.
-
-Si prefieres mostrar un correo directamente, ponlo en `CONTACT_EMAIL` en el mismo archivo.
 
 ## Trabajar en tu ordenador (opcional)
 

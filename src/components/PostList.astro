@@ -3,8 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
-  items: CollectionEntry<'blog'>[] | CollectionEntry<'proyectos'>[];
-  base: '/blog/' | '/proyectos/';
+  items: CollectionEntry<'proyectos'>[];
+  base: '/proyectos/';
   headingLevel?: 'h2' | 'h3';
 }
 const { items, base, headingLevel = 'h2' } = Astro.props;
