@@ -1,0 +1,24 @@
+# Recompila la web cada día para que la portada muestre los últimos textos de Substack.
+# Necesita el secreto CLOUDFLARE_DEPLOY_HOOK (ver README). Si no existe, no hace nada.
+name: Actualizar portada
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # todos los días a las 6:00 UTC
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lanzar compilación en Cloudflare
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Falta el secreto CLOUDFLARE_DEPLOY_HOOK; no se lanza la compilación."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

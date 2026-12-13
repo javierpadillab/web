@@ -147,3 +147,10 @@ img { max-width: 100%; height: auto; }
 .cv-list li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 1.25rem; padding-block: 0.6rem; border-bottom: 1px solid var(--border); }
 .cv-date { font-family: var(--font-sans); font-size: 0.9rem; color: var(--muted); padding-top: 0.2rem; }
 @media (max-width: 560px) { .cv-list li { grid-template-columns: 1fr; } }
+
+/* Contacto */
+.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.5rem; }
+.contact-email span { color: var(--muted); }
+.social-list { list-style: none; padding: 0; margin: 0; }
+.social-list li { padding-block: 0.5rem; border-bottom: 1px solid var(--border); }
+.social-label { display: inline-block; min-width: 6rem; font-weight: 600; }

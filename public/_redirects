@@ -1,0 +1,3 @@
+/blog/* https://agranescala.substack.com 301
+/blog https://agranescala.substack.com 301
+/rss.xml https://agranescala.substack.com/feed 301

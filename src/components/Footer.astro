@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
+import { SITE_TITLE, SOCIAL_LINKS, SUBSTACK } from '../consts';
 const year = new Date().getFullYear();
 const links = SOCIAL_LINKS.filter((l) => l.url);
 ---
@@ -9,7 +9,7 @@ const links = SOCIAL_LINKS.filter((l) => l.url);
     <p>© {year} {SITE_TITLE}</p>
     <ul class="footer-links">
       {links.map(({ label, url }) => <li><a href={url} rel="me noopener">{label}</a></li>)}
-      <li><a href="/rss.xml">RSS</a></li>
+      <li><a href={SUBSTACK.url}>Substack</a></li>
     </ul>
   </div>
 </footer>
