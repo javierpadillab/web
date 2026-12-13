@@ -22,8 +22,7 @@ export const SUBSTACK = {
 // Redes sociales: añade o quita entradas. Las que tengan url vacía no se muestran.
 export const SOCIAL_LINKS: { label: string; handle: string; url: string }[] = [
   { label: 'X', handle: '@javierpadillab', url: 'https://x.com/javierpadillab' },
-  // Pon aquí tu usuario de Bluesky, p. ej. { handle: '@usuario.bsky.social', url: 'https://bsky.app/profile/usuario.bsky.social' }
-  { label: 'Bluesky', handle: '', url: '' },
+  { label: 'Bluesky', handle: '@javierpadillab.bsky.social', url: 'https://bsky.app/profile/javierpadillab.bsky.social' },
   { label: 'LinkedIn', handle: 'padillajavier', url: 'https://www.linkedin.com/in/padillajavier/' },
 ];
 
