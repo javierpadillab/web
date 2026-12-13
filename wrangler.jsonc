@@ -2,7 +2,7 @@
 // El nombre debe coincidir con el nombre del proyecto en el panel de Cloudflare.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "padillabernaldez",
+  "name": "web",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

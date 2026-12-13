@@ -53,7 +53,7 @@ La web se publica como un *Worker* de Cloudflare con recursos estáticos (la con
 2. Pulsa **Create application** y elige **Import a repository** (o **Continue with GitHub**). Conecta
    tu cuenta de GitHub y selecciona el repositorio `javierpadillab/web`.
 3. En la pantalla **Set up your application** rellena:
-   - **Project name**: `padillabernaldez` (tiene que coincidir con `name` en `wrangler.jsonc`).
+   - **Project name**: `web` (tiene que coincidir con `name` en `wrangler.jsonc`).
    - **Build command**: `npm run build`
    - **Deploy command**: `npx wrangler deploy`
    - Si aparece **Advanced settings**: deja **Path** en `/` y, en las variables de compilación
@@ -62,7 +62,7 @@ La web se publica como un *Worker* de Cloudflare con recursos estáticos (la con
 
    No hay que poner "directorio de salida": ya está indicado en `wrangler.jsonc` (`./dist`).
 4. Pulsa **Create and deploy** / **Deploy**. En un par de minutos la web estará en una dirección del
-   tipo `https://padillabernaldez.<tu-subdominio>.workers.dev`.
+   tipo `https://web.<tu-subdominio>.workers.dev`.
 5. Dominio propio: entra en el Worker, ve a **Settings → Domains & Routes → Add → Custom domain**,
    escribe `padillabernaldez.com` y confirma. Como el dominio ya está en Cloudflare, el DNS y el
    certificado HTTPS se crean solos. Repite con `www.padillabernaldez.com` si quieres que también
