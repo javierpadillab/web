@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FORMSPREE_ID, CONTACT_EMAIL, SOCIAL_LINKS } from '../consts';
+const links = SOCIAL_LINKS.filter((l) => l.url);
+---
+
+<BaseLayout title="Contacto" description="Escríbeme a través de este formulario.">
+  <section class="page">
+    <h1>Contacto</h1>
+    <p class="lead">¿Quieres comentarme algo, proponer una colaboración o una entrevista? Escríbeme.</p>
+
+    {
+      FORMSPREE_ID ? (
+        <form class="contact-form" action={`https://formspree.io/f/${FORMSPREE_ID}`} method="POST">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="7" required />
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde padillabernaldez.com" />
+          <button class="button" type="submit">Enviar</button>
+        </form>
+      ) : (
+        <p class="notice">El formulario de contacto estará disponible muy pronto.</p>
+      )
+    }
+
+    {CONTACT_EMAIL && (
+      <p>También puedes escribirme a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    )}
+
+    {links.length > 0 && (
+      <>
+        <h2>En otros sitios</h2>
+        <ul>
+          {links.map(({ label, url }) => <li><a href={url} rel="me noopener">{label}</a></li>)}
+        </ul>
+      </>
+    )}
+  </section>
+</BaseLayout>

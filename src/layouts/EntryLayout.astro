@@ -1,0 +1,33 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  tags?: string[];
+  link?: string;
+  back: { href: string; label: string };
+}
+const { title, description, pubDate, updatedDate, tags = [], link, back } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} type="article" publishedTime={pubDate}>
+  <article class="entry-article">
+    <header class="article-header">
+      <p class="back"><a href={back.href}>← {back.label}</a></p>
+      <h1>{title}</h1>
+      <p class="entry-meta">
+        <FormattedDate date={pubDate} />
+        {updatedDate && <span> · actualizado el <FormattedDate date={updatedDate} /></span>}
+        {tags.length > 0 && <span> · {tags.join(', ')}</span>}
+      </p>
+      {link && <p><a class="button" href={link}>Ver el proyecto ↗</a></p>}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, getProjects } from '../utils';
+
+const posts = (await getPosts()).slice(0, 3);
+const allProjects = await getProjects();
+const featured = allProjects.filter((p) => p.data.featured);
+const projects = (featured.length ? featured : allProjects).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>Hola, soy Javier Padilla Bernáldez.</h1>
+    <p class="lead">
+      Escribo sobre salud, políticas públicas y lo que voy aprendiendo. Aquí reúno mis textos y los
+      proyectos que construyo, muchos de ellos con ayuda de la inteligencia artificial.
+    </p>
+    <p class="hero-actions">
+      <a class="button" href="/blog/">Leer el blog</a>
+      <a class="button button-ghost" href="/contacto/">Contactar</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="ultimos-textos" class="home-section">
+    <div class="section-head">
+      <h2 id="ultimos-textos">Últimos textos</h2>
+      <a href="/blog/">Ver todos</a>
+    </div>
+    {posts.length ? <PostList items={posts} base="/blog/" headingLevel="h3" /> : <p>Pronto habrá textos aquí.</p>}
+  </section>
+
+  <section aria-labelledby="proyectos" class="home-section">
+    <div class="section-head">
+      <h2 id="proyectos">Proyectos</h2>
+      <a href="/proyectos/">Ver todos</a>
+    </div>
+    {projects.length ? <PostList items={projects} base="/proyectos/" headingLevel="h3" /> : <p>Pronto habrá proyectos aquí.</p>}
+  </section>
+</BaseLayout>
