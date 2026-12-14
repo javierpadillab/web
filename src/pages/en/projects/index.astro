@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getProjects } from '../../../utils';
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Projects and reports by Javier Padilla Bernáldez, many of them made with Claude.">
+  <section class="page">
+    <h1>Projects</h1>
+    <p class="lead">Projects, visualisations and websites I build, many of them with the help of Claude.</p>
+    <p class="note">Project pages are in Spanish.</p>
+    <PostList items={projects} base="/proyectos/" />
+  </section>
+</BaseLayout>

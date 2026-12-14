@@ -13,6 +13,8 @@ publicada en Cloudflare Workers.
 | Contacto (correo y redes) | `src/pages/contacto.astro` |
 | Nombre, correo, Substack, redes y menú | `src/consts.ts` |
 | Colores y tipografía | `src/styles/global.css` |
+| Versión en inglés (Home, Projects, About, Contact) | `src/pages/en/` |
+| Textos comunes de la interfaz y equivalencias entre idiomas | `src/i18n.ts` |
 
 Los textos se publican en [A gran escala](https://agranescala.substack.com) (Substack). La portada
 lee su feed al compilar y muestra los cuatro últimos. Las direcciones antiguas `/blog/` redirigen a

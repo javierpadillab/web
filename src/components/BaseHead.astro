@@ -3,7 +3,8 @@ import '@fontsource-variable/inter';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/700.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_LOCALE } from '../consts';
+import { SITE_TITLE } from '../consts';
+import { LOCALES, UI, counterpart, langFromPath } from '../i18n';
 
 interface Props {
   title?: string;
@@ -13,10 +14,23 @@ interface Props {
   publishedTime?: Date;
 }
 
-const { title, description = SITE_DESCRIPTION, image = '/og.png', type = 'website', publishedTime } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const { title, description = UI[lang].description, image = '/og.png', type = 'website', publishedTime } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const other = counterpart(path);
+const otherLang = lang === 'es' ? 'en' : 'es';
+// Solo se anuncian alternativas cuando la página existe de verdad en los dos idiomas.
+const alternates =
+  other && counterpart(other) === path
+    ? [
+        { lang, href: canonicalURL },
+        { lang: otherLang, href: new URL(other, Astro.site) },
+      ]
+    : [];
+const esURL = alternates.find((a) => a.lang === 'es')?.href;
 ---
 
 <meta charset="utf-8" />
@@ -31,10 +45,12 @@ const imageURL = new URL(image, Astro.site);
 <meta name="description" content={description} />
 <meta name="author" content={SITE_TITLE} />
 <link rel="canonical" href={canonicalURL} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+{esURL && <link rel="alternate" hreflang="x-default" href={esURL} />}
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:locale" content={SITE_LOCALE} />
+<meta property="og:locale" content={LOCALES[lang].og} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

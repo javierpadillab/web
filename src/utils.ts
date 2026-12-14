@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
-export const formatDate = (date: Date) =>
-  date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+export const formatDate = (date: Date, locale = 'es-ES') =>
+  date.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
 export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
