@@ -3,8 +3,8 @@ import { SITE_TITLE } from '../consts';
 import { NAV, UI, LOCALES, counterpart, langFromPath } from '../i18n';
 const path = Astro.url.pathname;
 const lang = langFromPath(path);
-const home = NAV[lang][0].href;
-const isActive = (href: string) => (href === home ? path === home || path === home.replace(/\/$/, '') : path.startsWith(href.replace(/\/$/, '')));
+const home = lang === 'es' ? '/' : '/en/';
+const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
 const other = counterpart(path) ?? (lang === 'es' ? '/en/' : '/');
 const otherLang = lang === 'es' ? 'en' : 'es';
 ---
@@ -23,12 +23,10 @@ const otherLang = lang === 'es' ? 'en' : 'es';
             </li>
           ))
         }
-        <li>
-          <a class="lang-switch" href={other} hreflang={otherLang} lang={otherLang} aria-label={UI[lang].switchLabel} title={LOCALES[otherLang].name}>
-            {UI[lang].switchShort}
-          </a>
-        </li>
       </ul>
     </nav>
+    <a class="lang-switch" href={other} hreflang={otherLang} lang={otherLang} aria-label={UI[lang].switchLabel} title={LOCALES[otherLang].name}>
+      {UI[lang].switchShort}
+    </a>
   </div>
 </header>

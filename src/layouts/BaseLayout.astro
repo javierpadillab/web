@@ -9,8 +9,10 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   publishedTime?: Date;
+  /** Portada: sin cabecera normal y sin ancho limitado (la portada trae su propio menú). */
+  home?: boolean;
 }
-const props = Astro.props;
+const { home = false, ...props } = Astro.props;
 const lang = langFromPath(Astro.url.pathname);
 ---
 
@@ -21,8 +23,8 @@ const lang = langFromPath(Astro.url.pathname);
   </head>
   <body>
     <a class="skip-link" href="#contenido">{UI[lang].skip}</a>
-    <Header />
-    <main id="contenido" class="container">
+    {!home && <Header />}
+    <main id="contenido" class={home ? 'home-main' : 'container'}>
       <slot />
     </main>
     <Footer />

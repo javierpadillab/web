@@ -1,64 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import { getProjects } from '../utils';
-import { getSubstackPosts } from '../substack';
-import { SUBSTACK } from '../consts';
-
-const posts = await getSubstackPosts(4);
-const allProjects = await getProjects();
-const featured = allProjects.filter((p) => p.data.featured);
-const projects = (featured.length ? featured : allProjects).slice(0, 3);
+import Home from '../components/Home.astro';
 ---
 
-<BaseLayout>
-  <section class="hero">
-    <h1>Hola, soy Javier Padilla Bernáldez.</h1>
-    <p class="lead">
-      Médico de familia, experto en salud pública y políticas de salud. Escribo cada semana en{' '}
-      <a href={SUBSTACK.url}>{SUBSTACK.name}</a> y aquí reúno los proyectos e informes que preparo,
-      muchos de ellos con ayuda de la inteligencia artificial.
-    </p>
-    <p class="hero-actions">
-      <a class="button" href={SUBSTACK.subscribe}>Suscríbete a {SUBSTACK.name}</a>
-      <a class="button button-ghost" href="/sobre-mi/">Sobre mí</a>
-    </p>
-  </section>
-
-  <section aria-labelledby="ultimos-textos" class="home-section">
-    <div class="section-head">
-      <h2 id="ultimos-textos">Últimos textos en {SUBSTACK.name}</h2>
-      <a href={SUBSTACK.url}>Ver todos</a>
-    </div>
-    {
-      posts.length ? (
-        <ul class="entry-list">
-          {posts.map((post) => (
-            <li class="entry">
-              <h3 class="entry-title">
-                <a href={post.link}>{post.title}</a>
-              </h3>
-              <p class="entry-meta">
-                <FormattedDate date={post.pubDate} />
-              </p>
-              {post.description && <p class="entry-desc">{post.description}</p>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="entry-desc">
-          {SUBSTACK.description} <a href={SUBSTACK.url}>Lee los textos en Substack</a>.
-        </p>
-      )
-    }
-  </section>
-
-  <section aria-labelledby="proyectos" class="home-section">
-    <div class="section-head">
-      <h2 id="proyectos">Proyectos</h2>
-      <a href="/proyectos/">Ver todos</a>
-    </div>
-    {projects.length ? <PostList items={projects} base="/proyectos/" headingLevel="h3" /> : <p>Pronto habrá proyectos aquí.</p>}
-  </section>
+<BaseLayout home>
+  <Home lang="es" />
 </BaseLayout>

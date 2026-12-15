@@ -1,66 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
-import { getProjects } from '../../utils';
-import { getSubstackPosts } from '../../substack';
-import { SUBSTACK } from '../../consts';
-
-const posts = await getSubstackPosts(4);
-const allProjects = await getProjects();
-const featured = allProjects.filter((p) => p.data.featured);
-const projects = (featured.length ? featured : allProjects).slice(0, 3);
+import Home from '../../components/Home.astro';
 ---
 
-<BaseLayout>
-  <section class="hero">
-    <h1>Hi, I'm Javier Padilla Bernáldez.</h1>
-    <p class="lead">
-      Family physician, public health and health policy expert. Every week I write{' '}
-      <a href={SUBSTACK.url}>{SUBSTACK.name}</a>, a newsletter in Spanish, and here I collect the
-      projects and reports I put together, many of them with the help of artificial intelligence.
-    </p>
-    <p class="hero-actions">
-      <a class="button" href={SUBSTACK.subscribe}>Subscribe to {SUBSTACK.name}</a>
-      <a class="button button-ghost" href="/en/about/">About me</a>
-    </p>
-  </section>
-
-  <section aria-labelledby="latest-writing" class="home-section">
-    <div class="section-head">
-      <h2 id="latest-writing">Latest from {SUBSTACK.name}</h2>
-      <a href={SUBSTACK.url}>See all</a>
-    </div>
-    <p class="note">These pieces are written in Spanish.</p>
-    {
-      posts.length ? (
-        <ul class="entry-list">
-          {posts.map((post) => (
-            <li class="entry">
-              <h3 class="entry-title">
-                <a href={post.link} hreflang="es" lang="es">{post.title}</a>
-              </h3>
-              <p class="entry-meta">
-                <FormattedDate date={post.pubDate} />
-              </p>
-              {post.description && <p class="entry-desc" lang="es">{post.description}</p>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="entry-desc">
-          A weekly piece on public health, politics and where the two meet.{' '}
-          <a href={SUBSTACK.url} hreflang="es">Read it on Substack</a>.
-        </p>
-      )
-    }
-  </section>
-
-  <section aria-labelledby="projects" class="home-section">
-    <div class="section-head">
-      <h2 id="projects">Projects</h2>
-      <a href="/en/projects/">See all</a>
-    </div>
-    {projects.length ? <PostList items={projects} base="/proyectos/" headingLevel="h3" /> : <p>Projects coming soon.</p>}
-  </section>
+<BaseLayout home>
+  <Home lang="en" />
 </BaseLayout>
