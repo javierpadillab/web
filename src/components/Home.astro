@@ -55,12 +55,13 @@ const otherLang = lang === 'es' ? 'en' : 'es';
 <section class="cover" aria-labelledby="cover-title">
   {
     photo ? (
-      <Image class="cover-img" src={photo} alt="" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image class="cover-img" src={photo} alt="" widths={[800, 1400, 2000]} quality={70} sizes="100vw" loading="eager" fetchpriority="high" />
     ) : (
       <div class="cover-img cover-placeholder" aria-hidden="true" />
     )
   }
   <div class="cover-shade" aria-hidden="true"></div>
+  {photo && <p class="cover-credit">{lang === 'es' ? 'Fotografía' : 'Photo'}: Bruno Thevenin</p>}
   <a class="lang-switch cover-lang" href={lang === 'es' ? '/en/' : '/'} hreflang={otherLang} lang={otherLang} aria-label={UI[lang].switchLabel} title={LOCALES[otherLang].name}>
     {UI[lang].switchShort}
   </a>
