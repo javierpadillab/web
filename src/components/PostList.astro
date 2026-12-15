@@ -16,7 +16,7 @@ const H = headingLevel;
     items.map((item) => (
       <li class="entry">
         <H class="entry-title">
-          <a href={`${base}${item.id}/`}>{item.data.title}</a>
+          <a href={item.data.link ?? `${base}${item.id}/`}>{item.data.title}</a>
         </H>
         <p class="entry-meta">
           <FormattedDate date={item.data.pubDate} />
