@@ -1,7 +1,9 @@
 ---
 import { SITE_TITLE, SOCIAL_LINKS, SUBSTACK } from '../consts';
-import { NAV, langFromPath } from '../i18n';
-const otherNav = NAV[langFromPath(Astro.url.pathname) === 'es' ? 'en' : 'es'][0];
+import { counterpart, langFromPath } from '../i18n';
+const path = Astro.url.pathname;
+const lang = langFromPath(path);
+const other = counterpart(path) ?? (lang === 'es' ? '/en/' : '/');
 const year = new Date().getFullYear();
 const links = SOCIAL_LINKS.filter((l) => l.url);
 ---
@@ -12,7 +14,7 @@ const links = SOCIAL_LINKS.filter((l) => l.url);
     <ul class="footer-links">
       {links.map(({ label, url }) => <li><a href={url} rel="me noopener">{label}</a></li>)}
       <li><a href={SUBSTACK.url}>Substack</a></li>
-      <li><a href={otherNav.href}>{otherNav.href === '/' ? 'Español' : 'English'}</a></li>
+      <li><a href={other} hreflang={lang === 'es' ? 'en' : 'es'}>{lang === 'es' ? 'English' : 'Español'}</a></li>
     </ul>
   </div>
 </footer>

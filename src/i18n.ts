@@ -9,6 +9,7 @@ export const LOCALES: Record<Lang, { html: string; og: string; date: string; nam
 // Cada par [español, inglés] es la misma página en los dos idiomas.
 const PAGE_PAIRS: [string, string][] = [
   ['/', '/en/'],
+  ['/articulos/', '/en/articles/'],
   ['/proyectos/', '/en/projects/'],
   ['/sobre-mi/', '/en/about/'],
   ['/contacto/', '/en/contact/'],
@@ -32,13 +33,13 @@ export function counterpart(path: string): string | null {
 
 export const NAV: Record<Lang, { href: string; label: string }[]> = {
   es: [
-    { href: '/', label: 'Inicio' },
+    { href: '/articulos/', label: 'Artículos' },
     { href: '/proyectos/', label: 'Proyectos' },
     { href: '/sobre-mi/', label: 'Sobre mí' },
     { href: '/contacto/', label: 'Contacto' },
   ],
   en: [
-    { href: '/en/', label: 'Home' },
+    { href: '/en/articles/', label: 'Articles' },
     { href: '/en/projects/', label: 'Projects' },
     { href: '/en/about/', label: 'About' },
     { href: '/en/contact/', label: 'Contact' },

@@ -1,0 +1,48 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import { getSubstackPosts } from '../substack';
+import { SUBSTACK } from '../consts';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = await getSubstackPosts(20);
+const T = {
+  es: {
+    title: 'Artículos',
+    lead: `Escribo cada semana en ${SUBSTACK.name}, mi boletín sobre salud pública, política y el lugar donde se cruzan.`,
+    subscribe: `Suscríbete a ${SUBSTACK.name}`,
+    all: 'Ver el archivo completo en Substack',
+    empty: 'Los artículos están en Substack.',
+  },
+  en: {
+    title: 'Articles',
+    lead: `Every week I write ${SUBSTACK.name}, my newsletter on public health, politics and where the two meet. It is written in Spanish.`,
+    subscribe: `Subscribe to ${SUBSTACK.name}`,
+    all: 'See the full archive on Substack',
+    empty: 'The articles are on Substack.',
+  },
+}[lang];
+---
+
+<section class="page">
+  <h1>{T.title}</h1>
+  <p class="lead">{T.lead}</p>
+  <p class="hero-actions"><a class="button" href={SUBSTACK.subscribe}>{T.subscribe}</a></p>
+  {
+    posts.length ? (
+      <ul class="entry-list">
+        {posts.map((post) => (
+          <li class="entry">
+            <h2 class="entry-title"><a href={post.link} lang="es">{post.title}</a></h2>
+            <p class="entry-meta"><FormattedDate date={post.pubDate} /></p>
+            {post.description && <p class="entry-desc" lang="es">{post.description}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>{T.empty}</p>
+    )
+  }
+  <p><a href={`${SUBSTACK.url}/archive`}>{T.all} →</a></p>
+</section>

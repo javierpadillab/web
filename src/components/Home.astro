@@ -1,0 +1,110 @@
+---
+// Portada: imagen a pantalla completa con nombre y menú centrado; debajo, lo último.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PostList from './PostList.astro';
+import FormattedDate from './FormattedDate.astro';
+import { getProjects } from '../utils';
+import { getSubstackPosts } from '../substack';
+import { SITE_TITLE, SUBSTACK } from '../consts';
+import { NAV, UI, LOCALES, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Foto de portada: basta con guardar una imagen como src/assets/portada.jpg (o .png / .webp).
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/portada.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(found)[0]?.default;
+
+const T = {
+  es: {
+    tagline: 'Médico de familia. Salud pública y políticas de salud.',
+    latest: `Últimos artículos`,
+    seeAll: 'Ver todos',
+    note: '',
+    subscribe: `Suscríbete a ${SUBSTACK.name}`,
+    projects: 'Proyectos',
+    noPosts: `Escribo cada semana en ${SUBSTACK.name}.`,
+    readOn: 'Lee los artículos en Substack',
+    articles: '/articulos/',
+    projectsHref: '/proyectos/',
+    alt: 'Javier Padilla Bernáldez',
+  },
+  en: {
+    tagline: 'Family physician. Public health and health policy.',
+    latest: 'Latest articles',
+    seeAll: 'See all',
+    note: 'These articles are written in Spanish.',
+    subscribe: `Subscribe to ${SUBSTACK.name}`,
+    projects: 'Projects',
+    noPosts: `I write ${SUBSTACK.name} every week (in Spanish).`,
+    readOn: 'Read them on Substack',
+    articles: '/en/articles/',
+    projectsHref: '/en/projects/',
+    alt: 'Javier Padilla Bernáldez',
+  },
+}[lang];
+
+const posts = await getSubstackPosts(3);
+const all = await getProjects();
+const featured = all.filter((p) => p.data.featured);
+const projects = (featured.length ? featured : all).slice(0, 3);
+const otherLang = lang === 'es' ? 'en' : 'es';
+---
+
+<section class="cover" aria-labelledby="cover-title">
+  {
+    photo ? (
+      <Image class="cover-img" src={photo} alt="" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+    ) : (
+      <div class="cover-img cover-placeholder" aria-hidden="true" />
+    )
+  }
+  <div class="cover-shade" aria-hidden="true"></div>
+  <a class="lang-switch cover-lang" href={lang === 'es' ? '/en/' : '/'} hreflang={otherLang} lang={otherLang} aria-label={UI[lang].switchLabel} title={LOCALES[otherLang].name}>
+    {UI[lang].switchShort}
+  </a>
+  <div class="cover-content">
+    <h1 id="cover-title">{SITE_TITLE}</h1>
+    <p class="cover-tagline">{T.tagline}</p>
+    <nav class="cover-nav" aria-label={UI[lang].nav}>
+      <ul>
+        {NAV[lang].map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<div class="container home-body">
+  <section aria-labelledby="latest" class="home-section">
+    <div class="section-head">
+      <h2 id="latest">{T.latest}</h2>
+      <a href={T.articles}>{T.seeAll}</a>
+    </div>
+    {T.note && <p class="note">{T.note}</p>}
+    {
+      posts.length ? (
+        <ul class="entry-list">
+          {posts.map((post) => (
+            <li class="entry">
+              <h3 class="entry-title"><a href={post.link} lang="es">{post.title}</a></h3>
+              <p class="entry-meta"><FormattedDate date={post.pubDate} /></p>
+              {post.description && <p class="entry-desc" lang="es">{post.description}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="entry-desc">{T.noPosts} <a href={SUBSTACK.url}>{T.readOn}</a>.</p>
+      )
+    }
+    <p class="hero-actions"><a class="button" href={SUBSTACK.subscribe}>{T.subscribe}</a></p>
+  </section>
+
+  <section aria-labelledby="home-projects" class="home-section">
+    <div class="section-head">
+      <h2 id="home-projects">{T.projects}</h2>
+      <a href={T.projectsHref}>{T.seeAll}</a>
+    </div>
+    <PostList items={projects} base="/proyectos/" headingLevel="h3" />
+  </section>
+</div>
