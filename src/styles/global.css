@@ -215,3 +215,12 @@ main.home-main { padding: 0; }
 @media (max-width: 480px) {
   .cover-nav li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Publicaciones (ORCID) */
+.orcid-link { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.orcid-icon { width: 1.1em; height: 1.1em; flex: none; }
+.pub-count { font-weight: 400; color: var(--muted); font-size: 0.9em; }
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-list li { padding-block: 0.55rem; border-bottom: 1px solid var(--border); }
+.pub-list a, .pub-list li > span:first-child { font-weight: 500; }
+.pub-meta { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }

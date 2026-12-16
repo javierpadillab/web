@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import retrato from '../assets/sobre-mi.jpg';
+import Publications from '../components/Publications.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const trayectoria = [
@@ -23,24 +24,6 @@ const formacion = [
   { fecha: '2001-2007', titulo: 'Licenciatura en Medicina', centro: 'Universidad Autónoma de Madrid' },
 ];
 
-const publicaciones = [
-  {
-    ref: 'Garcia-Iglesias J, Kenworthy N, Mbali M, Padilla Bernáldez J, Perez J. «Beyond the “End of AIDS”: What comes after 2030?». Global Public Health, 2026.',
-    doi: '10.1080/17441692.2026.2677265',
-  },
-  {
-    ref: 'Legido-Quigley H, et al. «Towards an equitable people-centred health system for Spain». The Lancet, 2024.',
-    doi: '10.1016/S0140-6736(23)01858-5',
-  },
-  {
-    ref: 'Bilal U, Gullón P, Padilla-Bernáldez J. «Evidencia epidemiológica sobre el papel de la hostelería en la transmisión de la COVID-19: una revisión rápida de la literatura». Gaceta Sanitaria, 2022.',
-    doi: '10.1016/j.gaceta.2021.03.004',
-  },
-  {
-    ref: 'Hortal-Carmona J, Padilla-Bernáldez J, et al. «La eficiencia no basta. Análisis ético y recomendaciones para la distribución de recursos escasos en situación de pandemia». Gaceta Sanitaria, 2021.',
-    doi: '10.1016/j.gaceta.2020.07.006',
-  },
-];
 ---
 
 <BaseLayout
@@ -105,16 +88,7 @@ const publicaciones = [
       }
     </ul>
 
-    <h2>Publicaciones seleccionadas</h2>
-    <ul>
-      {
-        publicaciones.map(({ ref, doi }) => (
-          <li>
-            {ref} <a href={`https://doi.org/${doi}`}>doi:{doi}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <Publications lang="es" />
 
     <h2>Idiomas</h2>
     <p>Español (nativo), inglés (C1) y francés (intermedio).</p>

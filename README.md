@@ -70,6 +70,10 @@ La sección Documentos (`/documentos/` y `/en/documents/`) se rellena sola a par
 
 Si una ficha apunta a un archivo que no existe, la compilación falla con un aviso claro y la web publicada no cambia. También puedes pasarle los archivos a Claude en el proyecto y que lo haga por ti.
 
+## Publicaciones (ORCID)
+
+La lista de publicaciones de «Sobre mí» se lee de ORCID (0000-0003-4714-1209) cada vez que se compila la web, así que basta con añadir los trabajos en ORCID. Si ORCID no responde, se usa la copia guardada en `src/data/orcid.json`.
+
 ## Actualización diaria de los textos de Substack
 
 La web es estática: la lista de textos de Substack se actualiza cada vez que se compila. Para que se
