@@ -60,6 +60,16 @@ Lo más sencillo, sin instalar nada, es hacerlo desde la web de GitHub:
 
 Con `draft: true` un proyecto queda como borrador y no se publica.
 
+## Añadir un documento (PDF o PowerPoint)
+
+La sección Documentos (`/documentos/` y `/en/documents/`) se rellena sola a partir de fichas:
+
+1. Sube el PDF a `public/documentos/` (en GitHub: *Add file → Upload files*). Usa un nombre sin espacios ni tildes, p. ej. `informe-primaria-2026.pdf`. Si es una presentación, sube también el `.pptx` si quieres que se pueda descargar el original.
+2. Copia `src/content/documentos/_plantilla.md` con un nombre nuevo (sin guion bajo), rellena título, descripción, fecha, tipo (`informe`, `presentacion`, `articulo` u `otro`) y las rutas `/documentos/…`.
+3. Guarda los cambios en `main`: la web se actualiza en un par de minutos.
+
+Si una ficha apunta a un archivo que no existe, la compilación falla con un aviso claro y la web publicada no cambia. También puedes pasarle los archivos a Claude en el proyecto y que lo haga por ti.
+
 ## Actualización diaria de los textos de Substack
 
 La web es estática: la lista de textos de Substack se actualiza cada vez que se compila. Para que se

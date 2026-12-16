@@ -11,6 +11,7 @@ const PAGE_PAIRS: [string, string][] = [
   ['/', '/en/'],
   ['/articulos/', '/en/articles/'],
   ['/proyectos/', '/en/projects/'],
+  ['/documentos/', '/en/documents/'],
   ['/sobre-mi/', '/en/about/'],
   ['/contacto/', '/en/contact/'],
 ];
@@ -35,12 +36,14 @@ export const NAV: Record<Lang, { href: string; label: string }[]> = {
   es: [
     { href: '/articulos/', label: 'Artículos' },
     { href: '/proyectos/', label: 'Proyectos' },
+    { href: '/documentos/', label: 'Documentos' },
     { href: '/sobre-mi/', label: 'Sobre mí' },
     { href: '/contacto/', label: 'Contacto' },
   ],
   en: [
     { href: '/en/articles/', label: 'Articles' },
     { href: '/en/projects/', label: 'Projects' },
+    { href: '/en/documents/', label: 'Documents' },
     { href: '/en/about/', label: 'About' },
     { href: '/en/contact/', label: 'Contact' },
   ],

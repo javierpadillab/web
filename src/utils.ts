@@ -9,3 +9,8 @@ export async function getProjects() {
   const items = await getCollection('proyectos', ({ data }) => import.meta.env.DEV || !data.draft);
   return items.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
+
+export async function getDocuments() {
+  const items = await getCollection('documentos', ({ data }) => import.meta.env.DEV || !data.draft);
+  return items.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}

@@ -1,0 +1,81 @@
+---
+// Lista de documentos descargables (PDF y, si existe, el PowerPoint original).
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import FormattedDate from './FormattedDate.astro';
+import { getDocuments } from '../utils';
+import { CONTACT_EMAIL } from '../consts';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  es: {
+    types: { informe: 'Informe', presentacion: 'Presentación', articulo: 'Artículo', otro: 'Documento' },
+    langs: { es: 'en español', en: 'en inglés' },
+    view: 'Ver PDF',
+    pptx: 'Descargar PowerPoint',
+    empty: 'Muy pronto encontrarás aquí informes y presentaciones.',
+    ask: '¿Buscas algún documento en concreto?',
+    write: 'Escríbeme',
+  },
+  en: {
+    types: { informe: 'Report', presentacion: 'Presentation', articulo: 'Article', otro: 'Document' },
+    langs: { es: 'in Spanish', en: 'in English' },
+    view: 'View PDF',
+    pptx: 'Download PowerPoint',
+    empty: 'Reports and presentations will appear here soon.',
+    ask: 'Looking for a specific document?',
+    write: 'Get in touch',
+  },
+}[lang];
+
+// Tamaño del archivo (y aviso claro en la compilación si falta el archivo).
+function size(path: string) {
+  const file = join(process.cwd(), 'public', decodeURIComponent(path));
+  let bytes: number;
+  try {
+    bytes = statSync(file).size;
+  } catch {
+    throw new Error(`Documentos: no encuentro el archivo public${path}`);
+  }
+  return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1).replace('.', lang === 'es' ? ',' : '.')} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+const docs = (await getDocuments()).map((d) => ({
+  ...d.data,
+  pdfSize: size(d.data.pdf),
+  pptxSize: d.data.pptx ? size(d.data.pptx) : undefined,
+}));
+---
+
+{
+  docs.length ? (
+    <ul class="entry-list doc-list">
+      {docs.map((d) => (
+        <li class="entry">
+          <h2 class="entry-title">
+            <a href={d.pdf} lang={d.lang !== lang ? d.lang : undefined}>{d.title}</a>
+          </h2>
+          <p class="entry-meta">
+            {T.types[d.type]} · <FormattedDate date={d.date} />
+            {d.lang !== lang && <span> · {T.langs[d.lang]}</span>}
+          </p>
+          <p class="entry-desc" lang={d.lang !== lang ? d.lang : undefined}>{d.description}</p>
+          <p class="doc-actions">
+            <a class="button button-small" href={d.pdf}>{T.view} <span class="doc-size">({d.pdfSize})</span></a>
+            {d.pptx && (
+              <a class="button button-ghost button-small" href={d.pptx} download>
+                {T.pptx} <span class="doc-size">({d.pptxSize})</span>
+              </a>
+            )}
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="notice">{T.empty}</p>
+  )
+}
+<p class="note">{T.ask} <a href={`mailto:${CONTACT_EMAIL}`}>{T.write}</a>.</p>
