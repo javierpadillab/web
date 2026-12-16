@@ -23,12 +23,12 @@ Substack (`public/_redirects`).
 Se generan solos: mapa del sitio (`/sitemap-index.xml`) y etiquetas SEO y para redes sociales en cada
 página.
 
-## Mi actividad como Secretario de Estado (/actividadses/)
+## Mi actividad como Secretario de Estado (/proyectos/actividadses/)
 
-La web «Mi actividad como Secretario de Estado de Sanidad» está en `public/actividadses/` (una página
-estática con los datos ya calculados) y se publica en `padillabernaldez.com/actividadses/`, que es la
+La web «Mi actividad como Secretario de Estado de Sanidad» está en `public/proyectos/actividadses/` (una página
+estática con los datos ya calculados) y se publica en `padillabernaldez.com/proyectos/actividadses/`, que es la
 dirección a la que enlazan Proyectos y la portada. El archivo `worker.js` permite además servirla en
-`actividadses.padillabernaldez.com` si ese subdominio está añadido en Cloudflare.
+`actividadses.padillabernaldez.com` si ese subdominio está añadido en Cloudflare. La dirección antigua `/actividadses/` redirige a la nueva (`public/_redirects`).
 
 Para usar el subdominio (opcional) hay que añadirlo en Cloudflare: Worker `web` → **Settings →
 Domains & Routes → Add → Custom domain** → `actividadses.padillabernaldez.com`.
