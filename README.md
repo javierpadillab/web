@@ -23,14 +23,14 @@ Substack (`public/_redirects`).
 Se generan solos: mapa del sitio (`/sitemap-index.xml`) y etiquetas SEO y para redes sociales en cada
 página.
 
-## Subdominio actividadses.padillabernaldez.com
+## Mi actividad como Secretario de Estado (/actividadses/)
 
 La web «Mi actividad como Secretario de Estado de Sanidad» está en `public/actividadses/` (una página
-estática con los datos ya calculados). El archivo `worker.js` hace que, cuando alguien entra por
-`actividadses.padillabernaldez.com`, se sirva esa carpeta. También se ve en
-`padillabernaldez.com/actividadses/`.
+estática con los datos ya calculados) y se publica en `padillabernaldez.com/actividadses/`, que es la
+dirección a la que enlazan Proyectos y la portada. El archivo `worker.js` permite además servirla en
+`actividadses.padillabernaldez.com` si ese subdominio está añadido en Cloudflare.
 
-Para que el subdominio funcione hay que añadirlo una vez en Cloudflare: Worker `web` → **Settings →
+Para usar el subdominio (opcional) hay que añadirlo en Cloudflare: Worker `web` → **Settings →
 Domains & Routes → Add → Custom domain** → `actividadses.padillabernaldez.com`.
 
 Los datos son una foto fija de la hoja de agenda; para actualizarlos hay que volver a generar la página.
