@@ -1,0 +1,63 @@
+---
+// Publicaciones desde ORCID, con enlace al perfil.
+import { getPublications, formatAuthors, ORCID_ID, ORCID_URL, type Publication } from '../orcid';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  es: {
+    heading: 'Publicaciones',
+    intro: 'Mis publicaciones, actualizadas a partir de mi perfil de ORCID:',
+    books: 'Libros',
+    articles: 'Artículos y otros trabajos',
+  },
+  en: {
+    heading: 'Publications',
+    intro: 'My publications, kept up to date from my ORCID record:',
+    books: 'Books',
+    articles: 'Articles and other work',
+  },
+}[lang];
+
+const all = await getPublications();
+const books = all.filter((p) => p.type === 'book');
+const others = all.filter((p) => p.type !== 'book');
+const groups: [string, Publication[]][] = [
+  [T.books, books],
+  [T.articles, others],
+];
+---
+
+<h2>{T.heading}</h2>
+<p class="orcid">
+  {T.intro}{' '}
+  <a class="orcid-link" href={ORCID_URL} rel="me">
+    <svg class="orcid-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle cx="16" cy="16" r="16" fill="#A6CE39" />
+      <text x="16" y="21.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff">iD</text>
+    </svg>
+    <span>ORCID {ORCID_ID}</span>
+  </a>
+</p>
+{
+  groups.map(
+    ([label, items]) =>
+      items.length > 0 && (
+        <>
+          <h3>{label} <span class="pub-count">({items.length})</span></h3>
+          <ul class="pub-list">
+            {items.map((p) => (
+              <li>
+                {p.url ? <a href={p.url}>{p.title}</a> : <span>{p.title}</span>}
+                <span class="pub-meta">
+                  {[p.type === 'book' ? '' : formatAuthors(p.authors), p.journal, p.year].filter(Boolean).join(' · ')}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+  )
+}

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import retrato from '../../assets/sobre-mi.jpg';
+import Publications from '../../components/Publications.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const career = [
@@ -23,24 +24,6 @@ const education = [
   { date: '2001-2007', title: 'Degree in Medicine', school: 'Universidad Autónoma de Madrid' },
 ];
 
-const publications = [
-  {
-    ref: 'Garcia-Iglesias J, Kenworthy N, Mbali M, Padilla Bernáldez J, Perez J. "Beyond the ‘End of AIDS’: What comes after 2030?". Global Public Health, 2026.',
-    doi: '10.1080/17441692.2026.2677265',
-  },
-  {
-    ref: 'Legido-Quigley H, et al. "Towards an equitable people-centred health system for Spain". The Lancet, 2024.',
-    doi: '10.1016/S0140-6736(23)01858-5',
-  },
-  {
-    ref: 'Bilal U, Gullón P, Padilla-Bernáldez J. "Epidemiologic evidence on the role of hospitality venues in the transmission of COVID-19: a rapid review of the literature" (in Spanish). Gaceta Sanitaria, 2022.',
-    doi: '10.1016/j.gaceta.2021.03.004',
-  },
-  {
-    ref: 'Hortal-Carmona J, Padilla-Bernáldez J, et al. "Efficiency is not enough. Ethical analysis and recommendations for the allocation of scarce resources in a pandemic situation" (in Spanish). Gaceta Sanitaria, 2021.',
-    doi: '10.1016/j.gaceta.2020.07.006',
-  },
-];
 ---
 
 <BaseLayout title="About" description="Family physician, public health and health policy expert.">
@@ -101,16 +84,7 @@ const publications = [
       }
     </ul>
 
-    <h2>Selected publications</h2>
-    <ul>
-      {
-        publications.map(({ ref, doi }) => (
-          <li>
-            {ref} <a href={`https://doi.org/${doi}`}>doi:{doi}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <Publications lang="en" />
 
     <h2>Languages</h2>
     <p>Spanish (native), English (C1) and French (intermediate).</p>
