@@ -3,3 +3,5 @@
 /rss.xml https://agranescala.substack.com/feed 301
 /actividadses/* /proyectos/actividadses/:splat 301
 /actividadses /proyectos/actividadses/ 301
+/proyectos/mas-cuidados/ /proyectos/ 301
+/proyectos/mas-cuidados /proyectos/ 301
