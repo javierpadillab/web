@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interrupción Voluntaria del Embarazo en España · Javier Padilla Bernáldez</title>
+<meta name="description" content="Evolución de las IVE en España entre 2014 y 2025: centros públicos y privados, diferencias entre comunidades autónomas, edad gestacional y método farmacológico.">
+<link rel="canonical" href="https://padillabernaldez.com/proyectos/ive/">
+<meta property="og:title" content="Interrupción Voluntaria del Embarazo en España, 2014-2025">
+<meta property="og:description" content="Evolución de las IVE en España entre 2014 y 2025: centros públicos y privados, diferencias entre comunidades autónomas, edad gestacional y método farmacológico.">
+<meta property="og:url" content="https://padillabernaldez.com/proyectos/ive/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://padillabernaldez.com/og.png">
+<link rel="icon" href="https://padillabernaldez.com/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations');}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2');}
+:root{color-scheme:light;--font-anthropic-sans:'Inter Variable',Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+--cds-font-size-title:clamp(1.9rem,4.5vw,2.6rem);--cds-font-size-heading:1.3rem;--cds-font-size-body:1.0625rem;--cds-font-size-caption:.85rem;--cds-font-weight-medium:600;
+--cds-gap-xs:.25rem;--cds-gap-sm:.5rem;--cds-gap-md:1rem;--cds-gap-xl:2.25rem;--cds-pad-sm:.5rem;--cds-pad-md:.75rem;--cds-pad-lg:1.25rem;--cds-pad-xl:clamp(1.25rem,4vw,2.25rem);
+--cds-radius:10px;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6F1EC;color:#1E1A1C;font-family:var(--font-anthropic-sans);font-size:1.0625rem;line-height:1.6}
+a{color:#6D1A2E;text-underline-offset:.18em}
+:focus-visible{outline:3px solid #2A7F81;outline-offset:2px;border-radius:2px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
+.top{padding-top:1.25rem;padding-bottom:.5rem;font-size:.9rem}
+.top a{text-decoration:none;font-weight:600;color:#1E1A1C}
+.top a:hover{color:#6D1A2E}
+main.wrap .ive{padding-left:0;padding-right:0}
+.dash-select{font:inherit;font-size:.9rem;padding:.35rem .6rem;border:1px solid #E2D9D3;border-radius:8px;background:#fff;color:#1E1A1C}
+.ive-tip[hidden]{display:none!important}
+.foot{border-top:1px solid #E2D9D3;padding-top:1.5rem;padding-bottom:2.5rem;margin-top:1rem;font-size:.9rem;color:#5E5558}
+
+.ive { --ive-ivory: #F6F1EC; --ive-ink: #1E1A1C; --ive-ink-2: #4A4245; --ive-ink-3: #5E5558; --ive-line: #E2D9D3; --ive-burdeos: #6D1A2E; --ive-vino: #4A0E1F; --ive-teal: #17595E; --ive-bruma: #CFE5E1; --ive-rosa: #E6C3C8;
+  --color-fg: var(--ive-ink); --color-fg-muted: var(--ive-ink-3); --color-panel: #FFFFFF; --color-border-line: var(--ive-line); --color-warn: #B5596A;
+  --cds-text-secondary: var(--ive-ink-3); --cds-chart-grid: #EDE6E0; --cds-chart-axis: #D3C8C1; --cds-surface-popover: #FFFFFF; --cds-border: var(--ive-line);
+  color-scheme: light; background: var(--ive-ivory); border-radius: 16px; padding: var(--cds-pad-lg); }
+
+.ive { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.ive h1 { font-family: 'Space Grotesk', var(--font-anthropic-sans); font-weight: 700; font-size: var(--cds-font-size-title); line-height: 1.1; margin: 0; color: #FFFFFF; }
+.ive-hero { background: var(--ive-burdeos); color: var(--ive-ivory); border-radius: 16px; padding: var(--cds-pad-xl) var(--cds-pad-xl); }
+.ive-eyebrow { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ive-bruma); }
+.ive-hero .ive-lede { color: var(--ive-ivory); }
+.ive-hero .ive-lede b { color: #FFFFFF; }
+.ive-hero .ive-muted { color: var(--ive-rosa); }
+.ive h2 { font-family: 'Space Grotesk', var(--font-anthropic-sans); font-size: var(--cds-font-size-heading); font-weight: 700; margin: 0; color: var(--ive-burdeos); }
+.ive h3 { font-family: 'Space Grotesk', var(--font-anthropic-sans); font-size: var(--cds-font-size-body); font-weight: 500; margin: 0; color: var(--ive-ink); }
+.ive p { margin: 0; }
+.ive-lede { color: var(--color-fg); max-width: 75ch; line-height: 1.5; }
+.ive-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.ive-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.ive-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.ive-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 16px; padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.ive-tile-label { color: var(--ive-teal); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+.ive-tile-value { font-family: 'Space Grotesk', var(--font-anthropic-sans); font-weight: 700; color: var(--ive-burdeos); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ive-tile-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ive-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.ive-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--cds-gap-md); }
+.ive-sec-head > div { display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 75ch; }
+.ive-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-md); }
+.ive-chart { position: relative; width: 100%; min-height: 200px; }
+.ive-chart svg { display: block; overflow: visible; }
+.ive-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.ive-chart .domain, .ive-chart .tick line { stroke: var(--cds-chart-axis); }
+.ive-chart .grid line { stroke: var(--cds-chart-grid); }
+.ive-chart .grid .domain { display: none; }
+.ive-chart text.lbl { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.ive-chart text.lbl-m { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.ive-tip { position: absolute; pointer-events: none; z-index: 5; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); white-space: nowrap; display: flex; flex-direction: column; gap: 2px; }
+.ive-tip b { font-weight: var(--cds-font-weight-medium); }
+.ive-tip span { color: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.ive-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ive-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ive-sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; background: var(--color-fg-muted); }
+.ive-sw-line { width: 14px; height: 2px; border-radius: 1px; }
+.ive-table-wrap { overflow-x: auto; }
+.ive-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ive-table th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ive-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ive-table th:first-child, .ive-table td:first-child { text-align: left; }
+.ive-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-left: 2px solid var(--color-warn); padding-left: var(--cds-pad-sm); line-height: 1.45; }
+.ive-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); color: var(--ive-burdeos); }
+.ive-details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ive-ctrl { display: flex; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+</style>
+</head>
+<body>
+<header class="wrap top"><a href="https://padillabernaldez.com/">← Javier Padilla Bernáldez</a></header>
+<main class="wrap">
+
+<div class="ive">
+  <header class="ive-head ive-hero" id="cabecera">
+    <span class="ive-eyebrow">Salud pública · Datos 2014-2025</span>
+    <h1>Interrupción Voluntaria del Embarazo en España, 2014-2025</h1>
+    <p class="ive-lede" id="resumen">En <b data-draw="k_anio" data-source="kpis" data-field="anio" data-row="0">—</b> se registraron <b data-draw="k_total_txt" data-source="kpis" data-field="total" data-row="0">—</b> IVE sumando todas las comunidades autónomas (<b data-draw="k_var_txt" data-source="kpis" data-field="var_pct" data-row="0">—</b> respecto al año anterior). El <b data-draw="k_pub_txt" data-source="kpis" data-field="pct_publico" data-row="0">—</b> se realizó en centros públicos, frente al <b data-draw="k_pub0_txt" data-source="kpis" data-field="pct_publico_inicio" data-row="0">—</b> de 2014, y el <b data-draw="k_farm_txt" data-source="kpis" data-field="pct_farmacologicas" data-row="0">—</b> fueron farmacológicas.</p>
+    <p class="ive-muted">Fuente: Elaboración propia, con soporte de Claude AI, a partir de los datos publicados anualmente por el Ministerio de Sanidad del Gobierno de España.</p>
+  </header>
+
+  <div class="ive-tiles" id="indicadores">
+    <div class="ive-card" id="tile-total" data-embeddable>
+      <span class="ive-tile-label">IVE en <span data-draw="k_anio2" data-source="kpis" data-field="anio" data-row="0">—</span></span>
+      <span class="ive-tile-value" data-draw="k_total" data-source="kpis" data-field="total" data-row="0">—</span>
+      <span class="ive-tile-sub"><span data-draw="k_var" data-source="kpis" data-field="var_pct" data-row="0">—</span> vs. año anterior · <span data-draw="k_var14" data-source="kpis" data-field="var_pct_inicio" data-row="0">—</span> vs. 2014</span>
+    </div>
+    <div class="ive-card" id="tile-publico" data-embeddable>
+      <span class="ive-tile-label">Realizadas en centros públicos</span>
+      <span class="ive-tile-value" data-draw="k_pub" data-source="kpis" data-field="pct_publico" data-row="0">—</span>
+      <span class="ive-tile-sub"><span data-draw="k_pub_pp" data-source="kpis" data-field="pp_publico_inicio" data-row="0">—</span> desde 2014 (<span data-draw="k_pub0" data-source="kpis" data-field="pct_publico_inicio" data-row="0">—</span>)</span>
+    </div>
+    <div class="ive-card" id="tile-23" data-embeddable>
+      <span class="ive-tile-label">IVE de 23 o más semanas en centros públicos</span>
+      <span class="ive-tile-value" data-draw="k_pub23" data-source="kpis" data-field="pct_publico_23" data-row="0">—</span>
+      <span class="ive-tile-sub">frente al <span data-draw="k_pub8" data-source="kpis" data-field="pct_publico_8" data-row="0">—</span> en 8 semanas o menos (total nacional)</span>
+    </div>
+    <div class="ive-card" id="tile-farm" data-embeddable>
+      <span class="ive-tile-label">IVE farmacológicas</span>
+      <span class="ive-tile-value" data-draw="k_farm" data-source="kpis" data-field="pct_farmacologicas" data-row="0">—</span>
+      <span class="ive-tile-sub"><span data-draw="k_farm_n" data-source="kpis" data-field="ive_farmacologicas" data-row="0">—</span> IVE · <span data-draw="k_farm_pp" data-source="kpis" data-field="pp_farm" data-row="0">—</span> vs. 2024</span>
+    </div>
+  </div>
+
+  <section class="ive-section" id="evolucion">
+    <div class="ive-sec-head"><div>
+      <h2>Evolución de las IVE</h2>
+      <p class="ive-muted">Número de IVE por año según la titularidad del centro donde se realizaron.</p>
+    </div></div>
+    <div class="ive-grid2">
+      <div class="ive-card" id="card-evol" data-embeddable>
+        <h3>IVE por año: centros públicos y privados</h3>
+        <div class="ive-legend"><span><i class="ive-sw" data-sw="0"></i>Público</span><span><i class="ive-sw" data-sw="1"></i>Privado</span></div>
+        <div class="ive-chart" style="min-height:280px" data-draw="evol" data-source="serie_anual"></div>
+      </div>
+      <div class="ive-card" id="card-evolpct" data-embeddable>
+        <h3>Porcentaje de IVE realizadas en centros públicos</h3>
+        <p class="ive-muted">Sobre el total de IVE de cada año.</p>
+        <div class="ive-chart" style="min-height:280px" data-draw="evolpct" data-source="serie_anual"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ive-section" id="ccaa">
+    <div class="ive-sec-head">
+      <div>
+        <h2>Comparación entre comunidades autónomas</h2>
+        <p class="ive-muted">El año elegido se aplica a esta sección y al mapa de calor por edad gestacional. La tasa de IVE y el porcentaje farmacológico por comunidad solo están disponibles para 2024 y 2025.</p>
+      </div>
+      <label class="ive-ctrl">Año <select class="dash-select" data-draw="sel_anio" aria-label="Año" data-source="serie_anual"></select></label>
+    </div>
+    <div class="ive-grid2">
+      <div class="ive-card" id="card-ccaa-bar" data-embeddable>
+        <h3>IVE por comunidad en <span data-draw="anio_sel">—</span></h3>
+        <div class="ive-legend"><span><i class="ive-sw" data-sw="0"></i>Público</span><span><i class="ive-sw" data-sw="1"></i>Privado</span></div>
+        <div class="ive-chart" style="min-height:460px" data-draw="ccaa_bar" data-source="ccaa_anio"></div>
+      </div>
+      <div class="ive-card" id="card-ccaa-tabla" data-embeddable>
+        <h3>Indicadores por comunidad en <span data-draw="anio_sel2">—</span></h3>
+        <div class="ive-table-wrap">
+          <table class="ive-table" data-source="ccaa_anio" data-row-key="codigo">
+            <thead><tr>
+              <th data-field="ccaa">Comunidad</th>
+              <th data-field="total">IVE</th>
+              <th data-field="var_pct">Var. anual</th>
+              <th data-field="pct_publico">% público</th>
+              <th data-field="tasa_ive">Tasa IVE</th>
+              <th data-field="pct_farmacologicas">% farmac.</th>
+            </tr></thead>
+            <tbody data-draw="ccaa_tabla"></tbody>
+          </table>
+        </div>
+        <p class="ive-muted">Tasa de IVE tal como la publica el Ministerio de Sanidad (habitualmente, por 1.000 mujeres de 15 a 44 años).</p>
+      </div>
+    </div>
+    <div class="ive-card" id="card-heat-pub" data-embeddable>
+      <h3>Porcentaje de IVE en centros públicos por comunidad y año</h3>
+      <p class="ive-muted">Cuanto más intenso el color, mayor la proporción realizada en la sanidad pública.</p>
+      <div class="ive-chart" style="min-height:520px" data-draw="heat_pub" data-source="pct_publico_ccaa"></div>
+    </div>
+  </section>
+
+  <section class="ive-section" id="edad-gestacional">
+    <div class="ive-sec-head"><div>
+      <h2>Centros públicos según la edad gestacional</h2>
+      <p class="ive-muted">Porcentaje de IVE realizadas en centros públicos en cada tramo de semanas de gestación.</p>
+    </div></div>
+    <div class="ive-grid2">
+      <div class="ive-card" id="card-gest-nac" data-embeddable>
+        <h3>Total nacional: 2019 y 2025</h3>
+        <div class="ive-legend"><span><i class="ive-sw" data-sw-year="0"></i>2019</span><span><i class="ive-sw" data-sw-year="1"></i>2025</span></div>
+        <div class="ive-chart" style="min-height:280px" data-draw="gest_nac" data-source="gest_pub_nacional"></div>
+        <p class="ive-muted">Tablas nacionales del Ministerio de Sanidad, que incluyen más IVE que la suma de comunidades.</p>
+      </div>
+      <div class="ive-card" id="card-gest-serie" data-embeddable>
+        <h3>Evolución por tramo de semanas, 2014-2025</h3>
+        <div class="ive-legend"><span><i class="ive-sw ive-sw-line" data-sw-sem="0"></i>8 o menos</span><span><i class="ive-sw ive-sw-line" data-sw-sem="1"></i>9 a 14</span><span><i class="ive-sw ive-sw-line" data-sw-sem="2"></i>15 a 22</span><span><i class="ive-sw ive-sw-line" data-sw-sem="3"></i>23 o más</span></div>
+        <div class="ive-chart" style="min-height:280px" data-draw="gest_serie" data-source="gest_pub_serie"></div>
+        <p class="ive-muted">Suma de los datos por comunidad.</p>
+      </div>
+    </div>
+    <div class="ive-card" id="card-gest-heat" data-embeddable>
+      <h3>Porcentaje en centros públicos por comunidad y semanas de gestación, <span data-draw="anio_sel3">—</span></h3>
+      <p class="ive-muted">Entre paréntesis, el número de IVE del tramo. Con pocos casos (sobre todo en 23 o más semanas) el porcentaje cambia mucho de un año a otro.</p>
+      <div class="ive-chart" style="min-height:520px" data-draw="gest_heat" data-source="gest_pub_ccaa"></div>
+    </div>
+  </section>
+
+  <section class="ive-section" id="farmacologica">
+    <div class="ive-sec-head"><div>
+      <h2>IVE farmacológica</h2>
+      <p class="ive-muted">Porcentaje de IVE realizadas con método farmacológico. Los datos solo lo recogen por comunidad para 2024 y 2025, sin desglose por titularidad ni por semanas.</p>
+    </div></div>
+    <div class="ive-grid2">
+      <div class="ive-card" id="card-farm-bar" data-embeddable>
+        <h3>Porcentaje de IVE farmacológicas por comunidad, 2025</h3>
+        <div class="ive-legend"><span><i class="ive-sw" data-sw="2"></i>2025</span><span><i class="ive-sw ive-sw-line" style="background:#1E1A1C"></i>2024</span></div>
+        <div class="ive-chart" style="min-height:460px" data-draw="farm_bar" data-source="farm_ccaa"></div>
+      </div>
+      <div class="ive-card" id="card-farm-scatter" data-embeddable>
+        <h3>IVE farmacológica frente a realización en centros públicos, 2025</h3>
+        <p class="ive-muted">Cada punto es una comunidad. Las que más IVE realizan en la pública tienden a usar más el método farmacológico.</p>
+        <div class="ive-chart" style="min-height:400px" data-draw="farm_scatter" data-source="farm_ccaa"></div>
+        <p class="ive-muted">Correlación (r de Pearson) entre ambos porcentajes: <b data-draw="farm_r" data-source="farm_correlacion" data-field="r" data-row="0">—</b>.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+<footer class="wrap foot">Javier Padilla Bernáldez · <a href="https://padillabernaldez.com/">padillabernaldez.com</a> · <a href="https://padillabernaldez.com/proyectos/">Más proyectos</a></footer>
+<script src="d3.min.js"></script>
+<script>window.IVE_CSV={"totales":"anio,ccaa,codigo,total,publico,privado\r\n2014,Andalucía,AND,18032,12,18020\r\n2014,Aragón,ARA,2083,1,2082\r\n2014,Asturias,AST,2311,61,2250\r\n2014,Canarias,CAN,5372,170,5202\r\n2014,Cantabria,CNT,924,67,857\r\n2014,Castilla y León,CYL,2615,12,2603\r\n2014,Castilla-La Mancha,CLM,3226,0,3226\r\n2014,Cataluña,CAT,18181,5877,12304\r\n2014,C. de Madrid,MAD,16537,10,16527\r\n2014,C. Valenciana,VAL,8273,164,8109\r\n2014,Extremadura,EXT,1286,0,1286\r\n2014,Illes Balears,BAL,2916,993,1923\r\n2014,Galicia,GAL,3351,261,3090\r\n2014,La Rioja,RIO,363,167,196\r\n2014,Navarra,NAV,901,718,183\r\n2014,País Vasco,EUS,3390,227,3163\r\n2014,Región de Murcia,MUR,3394,0,3394\r\n2014,Ceuta,CEU,13,0,13\r\n2014,Melilla,MEL,111,0,111\r\n2015,Andalucía,AND,17822,20,17802\r\n2015,Aragón,ARA,2210,9,2201\r\n2015,Asturias,AST,2202,67,2135\r\n2015,Canarias,CAN,5211,114,5097\r\n2015,Cantabria,CNT,942,58,884\r\n2015,Castilla y León,CYL,2652,32,2620\r\n2015,Castilla-La Mancha,CLM,2996,3,2993\r\n2015,Cataluña,CAT,18477,7253,11224\r\n2015,C. de Madrid,MAD,16139,7,16132\r\n2015,C. Valenciana,VAL,8245,172,8073\r\n2015,Extremadura,EXT,1206,1,1205\r\n2015,Illes Balears,BAL,3015,1068,1947\r\n2015,Galicia,GAL,3213,271,2942\r\n2015,La Rioja,RIO,351,26,325\r\n2015,Navarra,NAV,922,9,913\r\n2015,País Vasco,EUS,3413,190,3223\r\n2015,Región de Murcia,MUR,3456,1,3455\r\n2015,Ceuta,CEU,9,0,9\r\n2015,Melilla,MEL,84,0,84\r\n2016,Andalucía,AND,17320,16,17304\r\n2016,Aragón,ARA,2097,5,2092\r\n2016,Asturias,AST,2123,69,2054\r\n2016,Canarias,CAN,5091,128,4963\r\n2016,Cantabria,CNT,848,58,790\r\n2016,Castilla y León,CYL,2490,14,2476\r\n2016,Castilla-La Mancha,CLM,2957,0,2957\r\n2016,Cataluña,CAT,18548,7827,10721\r\n2016,C. de Madrid,MAD,15987,9,15978\r\n2016,C. Valenciana,VAL,8266,627,7639\r\n2016,Extremadura,EXT,1240,0,1240\r\n2016,Illes Balears,BAL,3075,1095,1980\r\n2016,Galicia,GAL,3140,352,2788\r\n2016,La Rioja,RIO,375,26,349\r\n2016,Navarra,NAV,924,6,918\r\n2016,País Vasco,EUS,3447,214,3233\r\n2016,Región de Murcia,MUR,3374,2,3372\r\n2016,Ceuta,CEU,15,0,15\r\n2016,Melilla,MEL,108,1,107\r\n2017,Andalucía,AND,17258,10,17248\r\n2017,Aragón,ARA,2138,4,2134\r\n2017,Asturias,AST,2170,54,2116\r\n2017,Canarias,CAN,5017,115,4902\r\n2017,Cantabria,CNT,795,58,737\r\n2017,Castilla y León,CYL,2531,7,2524\r\n2017,Castilla-La Mancha,CLM,3023,2,3021\r\n2017,Cataluña,CAT,18650,7827,10823\r\n2017,C. de Madrid,MAD,16652,6,16646\r\n2017,C. Valenciana,VAL,8464,696,7768\r\n2017,Extremadura,EXT,1214,1,1213\r\n2017,Illes Balears,BAL,3221,1254,1967\r\n2017,Galicia,GAL,3082,499,2583\r\n2017,La Rioja,RIO,377,26,351\r\n2017,Navarra,NAV,898,67,831\r\n2017,País Vasco,EUS,3453,213,3240\r\n2017,Región de Murcia,MUR,3428,0,3428\r\n2017,Ceuta,CEU,11,0,11\r\n2017,Melilla,MEL,104,0,104\r\n2018,Andalucía,AND,18170,14,18156\r\n2018,Aragón,ARA,2086,4,2082\r\n2018,Asturias,AST,2078,62,2016\r\n2018,Canarias,CAN,5078,141,4937\r\n2018,Cantabria,CNT,771,250,521\r\n2018,Castilla y León,CYL,2551,49,2502\r\n2018,Castilla-La Mancha,CLM,2978,5,2973\r\n2018,Cataluña,CAT,19708,8987,10721\r\n2018,C. de Madrid,MAD,16330,4,16326\r\n2018,C. Valenciana,VAL,8284,619,7665\r\n2018,Extremadura,EXT,1283,0,1283\r\n2018,Illes Balears,BAL,3314,1302,2012\r\n2018,Galicia,GAL,2958,579,2379\r\n2018,La Rioja,RIO,381,34,347\r\n2018,Navarra,NAV,912,234,678\r\n2018,País Vasco,EUS,3628,184,3444\r\n2018,Región de Murcia,MUR,3364,1,3363\r\n2018,Ceuta,CEU,12,0,12\r\n2018,Melilla,MEL,109,0,109\r\n2019,Andalucía,AND,19082,16,19066\r\n2019,Aragón,ARA,2052,9,2043\r\n2019,Asturias,AST,2087,56,2031\r\n2019,Canarias,CAN,5319,146,5173\r\n2019,Cantabria,CNT,829,342,487\r\n2019,Castilla y León,CYL,2674,57,2617\r\n2019,Castilla-La Mancha,CLM,3186,5,3181\r\n2019,Cataluña,CAT,20758,9594,11164\r\n2019,C. de Madrid,MAD,16852,4,16848\r\n2019,C. Valenciana,VAL,8523,729,7794\r\n2019,Extremadura,EXT,1207,0,1207\r\n2019,Illes Balears,BAL,3340,1280,2060\r\n2019,Galicia,GAL,2868,573,2295\r\n2019,La Rioja,RIO,339,18,321\r\n2019,Navarra,NAV,967,282,685\r\n2019,País Vasco,EUS,3764,211,3553\r\n2019,Región de Murcia,MUR,3473,0,3473\r\n2019,Ceuta,CEU,14,0,14\r\n2019,Melilla,MEL,64,0,64\r\n2020,Andalucía,AND,17121,18,17103\r\n2020,Aragón,ARA,1928,5,1923\r\n2020,Asturias,AST,1860,66,1794\r\n2020,Canarias,CAN,4784,150,4634\r\n2020,Cantabria,CNT,760,468,292\r\n2020,Castilla y León,CYL,2421,60,2361\r\n2020,Castilla-La Mancha,CLM,2910,1,2909\r\n2020,Cataluña,CAT,18964,9246,9718\r\n2020,C. de Madrid,MAD,14254,3,14251\r\n2020,C. Valenciana,VAL,7510,627,6883\r\n2020,Extremadura,EXT,1180,0,1180\r\n2020,Illes Balears,BAL,2880,1170,1710\r\n2020,Galicia,GAL,2490,564,1926\r\n2020,La Rioja,RIO,320,18,302\r\n2020,Navarra,NAV,888,240,648\r\n2020,País Vasco,EUS,3422,173,3249\r\n2020,Región de Murcia,MUR,3232,0,3232\r\n2020,Ceuta,CEU,9,0,9\r\n2020,Melilla,MEL,57,0,57\r\n2021,Andalucía,AND,17487,10,17477\r\n2021,Aragón,ARA,1917,5,1912\r\n2021,Asturias,AST,1734,64,1670\r\n2021,Canarias,CAN,4596,150,4446\r\n2021,Cantabria,CNT,824,555,269\r\n2021,Castilla y León,CYL,2597,60,2537\r\n2021,Castilla-La Mancha,CLM,3203,2,3201\r\n2021,Cataluña,CAT,18741,9682,9059\r\n2021,C. de Madrid,MAD,15188,2,15186\r\n2021,C. Valenciana,VAL,8013,686,7327\r\n2021,Extremadura,EXT,1284,0,1284\r\n2021,Illes Balears,BAL,2768,1175,1593\r\n2021,Galicia,GAL,2284,504,1780\r\n2021,La Rioja,RIO,332,11,321\r\n2021,Navarra,NAV,957,296,661\r\n2021,País Vasco,EUS,3634,172,3462\r\n2021,Región de Murcia,MUR,3267,1,3266\r\n2021,Ceuta,CEU,7,0,7\r\n2021,Melilla,MEL,54,0,54\r\n2022,Andalucía,AND,18757,14,18743\r\n2022,Aragón,ARA,1949,12,1937\r\n2022,Asturias,AST,1837,59,1778\r\n2022,Canarias,CAN,4652,149,4503\r\n2022,Cantabria,CNT,864,631,233\r\n2022,Castilla y León,CYL,2839,248,2591\r\n2022,Castilla-La Mancha,CLM,3294,2,3292\r\n2022,Cataluña,CAT,20790,10769,10021\r\n2022,C. de Madrid,MAD,16592,61,16531\r\n2022,C. Valenciana,VAL,8631,846,7785\r\n2022,Extremadura,EXT,1338,0,1338\r\n2022,Illes Balears,BAL,3084,1337,1747\r\n2022,Galicia,GAL,2975,1250,1725\r\n2022,La Rioja,RIO,358,27,331\r\n2022,Navarra,NAV,1052,338,714\r\n2022,País Vasco,EUS,3955,179,3776\r\n2022,Región de Murcia,MUR,3504,1,3503\r\n2022,Ceuta,CEU,11,0,11\r\n2022,Melilla,MEL,117,0,117\r\n2023,Andalucía,AND,19474,26,19448\r\n2023,Aragón,ARA,1854,39,1815\r\n2023,Asturias,AST,1952,74,1878\r\n2023,Canarias,CAN,4953,334,4619\r\n2023,Cantabria,CNT,915,813,102\r\n2023,Castilla y León,CYL,3096,277,2819\r\n2023,Castilla-La Mancha,CLM,3578,5,3573\r\n2023,Cataluña,CAT,21175,11509,9666\r\n2023,C. de Madrid,MAD,17870,71,17799\r\n2023,C. Valenciana,VAL,9231,873,8358\r\n2023,Extremadura,EXT,1362,0,1362\r\n2023,Illes Balears,BAL,3237,1495,1742\r\n2023,Galicia,GAL,3075,1682,1393\r\n2023,La Rioja,RIO,446,304,142\r\n2023,Navarra,NAV,1054,610,444\r\n2023,País Vasco,EUS,4225,194,4031\r\n2023,Región de Murcia,MUR,3682,25,3657\r\n2023,Ceuta,CEU,15,0,15\r\n2023,Melilla,MEL,128,0,128\r\n2024,Andalucía,AND,19787,39,19748\r\n2024,Aragón,ARA,1822,42,1780\r\n2024,Asturias,AST,1886,56,1830\r\n2024,Canarias,CAN,5115,1462,3653\r\n2024,Cantabria,CNT,991,877,114\r\n2024,Castilla y León,CYL,3175,491,2684\r\n2024,Castilla-La Mancha,CLM,3579,2,3577\r\n2024,Cataluña,CAT,21761,12000,9761\r\n2024,C. de Madrid,MAD,18149,86,18063\r\n2024,C. Valenciana,VAL,10077,1003,9074\r\n2024,Extremadura,EXT,1487,0,1487\r\n2024,Illes Balears,BAL,3347,1520,1827\r\n2024,Galicia,GAL,3650,2811,839\r\n2024,La Rioja,RIO,494,376,118\r\n2024,Navarra,NAV,1017,761,256\r\n2024,País Vasco,EUS,4210,182,4028\r\n2024,Región de Murcia,MUR,3673,34,3639\r\n2024,Ceuta,CEU,14,0,14\r\n2024,Melilla,MEL,151,0,151\r\n2025,Andalucía,AND,20344,75,20269\r\n2025,Aragón,ARA,1851,46,1805\r\n2025,Asturias,AST,1891,36,1855\r\n2025,Canarias,CAN,4740,1336,3404\r\n2025,Cantabria,CNT,1021,896,125\r\n2025,Castilla y León,CYL,3267,682,2585\r\n2025,Castilla-La Mancha,CLM,3748,2,3746\r\n2025,Cataluña,CAT,21794,12146,9648\r\n2025,C. de Madrid,MAD,18302,104,18198\r\n2025,C. Valenciana,VAL,10718,1182,9536\r\n2025,Extremadura,EXT,1481,2,1479\r\n2025,Illes Balears,BAL,3215,2071,1144\r\n2025,Galicia,GAL,4269,3552,717\r\n2025,La Rioja,RIO,454,372,82\r\n2025,Navarra,NAV,1136,842,294\r\n2025,País Vasco,EUS,4033,169,3864\r\n2025,Región de Murcia,MUR,3643,39,3604\r\n2025,Ceuta,CEU,20,8,12\r\n2025,Melilla,MEL,134,1,133\r\n","semanas_ccaa":"anio,ccaa,codigo,semanas,total,publico,privado\r\n2014,Andalucía,AND,≤8,13158,4,13154\r\n2014,Andalucía,AND,9-14,3879,3,3876\r\n2014,Andalucía,AND,15-22,984,5,979\r\n2014,Andalucía,AND,≥23,11,0,11\r\n2015,Andalucía,AND,≤8,12595,2,12593\r\n2015,Andalucía,AND,9-14,4174,7,4167\r\n2015,Andalucía,AND,15-22,1029,11,1018\r\n2015,Andalucía,AND,≥23,24,0,24\r\n2016,Andalucía,AND,≤8,12157,7,12150\r\n2016,Andalucía,AND,9-14,4082,2,4080\r\n2016,Andalucía,AND,15-22,1063,7,1056\r\n2016,Andalucía,AND,≥23,18,0,18\r\n2017,Andalucía,AND,≤8,12086,2,12084\r\n2017,Andalucía,AND,9-14,4091,1,4090\r\n2017,Andalucía,AND,15-22,1054,7,1047\r\n2017,Andalucía,AND,≥23,27,0,27\r\n2018,Andalucía,AND,≤8,12910,2,12908\r\n2018,Andalucía,AND,9-14,4213,6,4207\r\n2018,Andalucía,AND,15-22,1024,4,1020\r\n2018,Andalucía,AND,≥23,23,2,21\r\n2019,Andalucía,AND,≤8,13827,3,13824\r\n2019,Andalucía,AND,9-14,4241,6,4235\r\n2019,Andalucía,AND,15-22,989,7,982\r\n2019,Andalucía,AND,≥23,25,0,25\r\n2020,Andalucía,AND,≤8,12436,2,12434\r\n2020,Andalucía,AND,9-14,3791,4,3787\r\n2020,Andalucía,AND,15-22,872,11,861\r\n2020,Andalucía,AND,≥23,22,1,21\r\n2021,Andalucía,AND,≤8,12843,1,12842\r\n2021,Andalucía,AND,9-14,3758,2,3756\r\n2021,Andalucía,AND,15-22,865,7,858\r\n2021,Andalucía,AND,≥23,21,0,21\r\n2022,Andalucía,AND,≤8,14046,4,14042\r\n2022,Andalucía,AND,9-14,3839,5,3834\r\n2022,Andalucía,AND,15-22,846,5,841\r\n2022,Andalucía,AND,≥23,26,0,26\r\n2023,Andalucía,AND,≤8,14851,12,14839\r\n2023,Andalucía,AND,9-14,3759,6,3753\r\n2023,Andalucía,AND,15-22,837,7,830\r\n2023,Andalucía,AND,≥23,27,1,26\r\n2024,Andalucía,AND,≤8,15389,14,15375\r\n2024,Andalucía,AND,9-14,3567,14,3553\r\n2024,Andalucía,AND,15-22,814,11,803\r\n2024,Andalucía,AND,≥23,17,0,17\r\n2025,Andalucía,AND,≤8,15676,18,15658\r\n2025,Andalucía,AND,9-14,3885,22,3863\r\n2025,Andalucía,AND,15-22,755,32,723\r\n2025,Andalucía,AND,≥23,28,3,25\r\n2014,Aragón,ARA,≤8,1368,1,1367\r\n2014,Aragón,ARA,9-14,547,0,547\r\n2014,Aragón,ARA,15-22,168,0,168\r\n2014,Aragón,ARA,≥23,0,0,0\r\n2015,Aragón,ARA,≤8,1483,4,1479\r\n2015,Aragón,ARA,9-14,554,0,554\r\n2015,Aragón,ARA,15-22,172,5,167\r\n2015,Aragón,ARA,≥23,1,0,1\r\n2016,Aragón,ARA,≤8,1336,2,1334\r\n2016,Aragón,ARA,9-14,590,0,590\r\n2016,Aragón,ARA,15-22,168,0,168\r\n2016,Aragón,ARA,≥23,3,3,0\r\n2017,Aragón,ARA,≤8,1245,0,1245\r\n2017,Aragón,ARA,9-14,710,0,710\r\n2017,Aragón,ARA,15-22,180,2,178\r\n2017,Aragón,ARA,≥23,3,2,1\r\n2018,Aragón,ARA,≤8,1276,1,1275\r\n2018,Aragón,ARA,9-14,669,0,669\r\n2018,Aragón,ARA,15-22,138,1,137\r\n2018,Aragón,ARA,≥23,3,2,1\r\n2019,Aragón,ARA,≤8,1234,2,1232\r\n2019,Aragón,ARA,9-14,684,2,682\r\n2019,Aragón,ARA,15-22,130,4,126\r\n2019,Aragón,ARA,≥23,4,1,3\r\n2020,Aragón,ARA,≤8,1109,3,1106\r\n2020,Aragón,ARA,9-14,687,0,687\r\n2020,Aragón,ARA,15-22,131,2,129\r\n2020,Aragón,ARA,≥23,1,0,1\r\n2021,Aragón,ARA,≤8,1146,0,1146\r\n2021,Aragón,ARA,9-14,634,0,634\r\n2021,Aragón,ARA,15-22,134,2,132\r\n2021,Aragón,ARA,≥23,3,3,0\r\n2022,Aragón,ARA,≤8,1241,3,1238\r\n2022,Aragón,ARA,9-14,615,2,613\r\n2022,Aragón,ARA,15-22,90,6,84\r\n2022,Aragón,ARA,≥23,3,1,2\r\n2023,Aragón,ARA,≤8,1252,2,1250\r\n2023,Aragón,ARA,9-14,536,6,530\r\n2023,Aragón,ARA,15-22,62,27,35\r\n2023,Aragón,ARA,≥23,4,4,0\r\n2024,Aragón,ARA,≤8,1285,3,1282\r\n2024,Aragón,ARA,9-14,473,9,464\r\n2024,Aragón,ARA,15-22,64,30,34\r\n2024,Aragón,ARA,≥23,0,0,0\r\n2025,Aragón,ARA,≤8,1361,10,1351\r\n2025,Aragón,ARA,9-14,442,12,430\r\n2025,Aragón,ARA,15-22,47,23,24\r\n2025,Aragón,ARA,≥23,1,1,0\r\n2014,Asturias,AST,≤8,1675,0,1675\r\n2014,Asturias,AST,9-14,568,19,549\r\n2014,Asturias,AST,15-22,65,39,26\r\n2014,Asturias,AST,≥23,3,3,0\r\n2015,Asturias,AST,≤8,1610,1,1609\r\n2015,Asturias,AST,9-14,526,21,505\r\n2015,Asturias,AST,15-22,65,44,21\r\n2015,Asturias,AST,≥23,1,1,0\r\n2016,Asturias,AST,≤8,1565,0,1565\r\n2016,Asturias,AST,9-14,479,19,460\r\n2016,Asturias,AST,15-22,77,48,29\r\n2016,Asturias,AST,≥23,2,2,0\r\n2017,Asturias,AST,≤8,1635,1,1634\r\n2017,Asturias,AST,9-14,472,16,456\r\n2017,Asturias,AST,15-22,62,36,26\r\n2017,Asturias,AST,≥23,1,1,0\r\n2018,Asturias,AST,≤8,1567,0,1567\r\n2018,Asturias,AST,9-14,449,24,425\r\n2018,Asturias,AST,15-22,61,37,24\r\n2018,Asturias,AST,≥23,1,1,0\r\n2019,Asturias,AST,≤8,1612,2,1610\r\n2019,Asturias,AST,9-14,424,18,406\r\n2019,Asturias,AST,15-22,49,34,15\r\n2019,Asturias,AST,≥23,2,2,0\r\n2020,Asturias,AST,≤8,1420,0,1420\r\n2020,Asturias,AST,9-14,371,12,359\r\n2020,Asturias,AST,15-22,68,53,15\r\n2020,Asturias,AST,≥23,1,1,0\r\n2021,Asturias,AST,≤8,1302,0,1302\r\n2021,Asturias,AST,9-14,362,22,340\r\n2021,Asturias,AST,15-22,64,36,28\r\n2021,Asturias,AST,≥23,6,6,0\r\n2022,Asturias,AST,≤8,1399,2,1397\r\n2022,Asturias,AST,9-14,384,26,358\r\n2022,Asturias,AST,15-22,52,29,23\r\n2022,Asturias,AST,≥23,2,2,0\r\n2023,Asturias,AST,≤8,1496,5,1491\r\n2023,Asturias,AST,9-14,382,22,360\r\n2023,Asturias,AST,15-22,67,40,27\r\n2023,Asturias,AST,≥23,7,7,0\r\n2024,Asturias,AST,≤8,1485,1,1484\r\n2024,Asturias,AST,9-14,343,19,324\r\n2024,Asturias,AST,15-22,56,34,22\r\n2024,Asturias,AST,≥23,2,2,0\r\n2025,Asturias,AST,≤8,1554,1,1553\r\n2025,Asturias,AST,9-14,294,9,285\r\n2025,Asturias,AST,15-22,42,25,17\r\n2025,Asturias,AST,≥23,1,1,0\r\n2014,Canarias,CAN,≤8,3330,6,3324\r\n2014,Canarias,CAN,9-14,1861,73,1788\r\n2014,Canarias,CAN,15-22,176,86,90\r\n2014,Canarias,CAN,≥23,5,5,0\r\n2015,Canarias,CAN,≤8,3222,4,3218\r\n2015,Canarias,CAN,9-14,1830,36,1794\r\n2015,Canarias,CAN,15-22,158,73,85\r\n2015,Canarias,CAN,≥23,1,1,0\r\n2016,Canarias,CAN,≤8,3166,5,3161\r\n2016,Canarias,CAN,9-14,1810,38,1772\r\n2016,Canarias,CAN,15-22,110,80,30\r\n2016,Canarias,CAN,≥23,5,5,0\r\n2017,Canarias,CAN,≤8,2957,2,2955\r\n2017,Canarias,CAN,9-14,1925,45,1880\r\n2017,Canarias,CAN,15-22,126,59,67\r\n2017,Canarias,CAN,≥23,9,9,0\r\n2018,Canarias,CAN,≤8,2893,3,2890\r\n2018,Canarias,CAN,9-14,2066,43,2023\r\n2018,Canarias,CAN,15-22,116,92,24\r\n2018,Canarias,CAN,≥23,3,3,0\r\n2019,Canarias,CAN,≤8,3090,2,3088\r\n2019,Canarias,CAN,9-14,2088,45,2043\r\n2019,Canarias,CAN,15-22,130,88,42\r\n2019,Canarias,CAN,≥23,11,11,0\r\n2020,Canarias,CAN,≤8,2797,1,2796\r\n2020,Canarias,CAN,9-14,1864,49,1815\r\n2020,Canarias,CAN,15-22,115,92,23\r\n2020,Canarias,CAN,≥23,8,8,0\r\n2021,Canarias,CAN,≤8,2825,3,2822\r\n2021,Canarias,CAN,9-14,1665,53,1612\r\n2021,Canarias,CAN,15-22,95,83,12\r\n2021,Canarias,CAN,≥23,11,11,0\r\n2022,Canarias,CAN,≤8,2882,0,2882\r\n2022,Canarias,CAN,9-14,1643,59,1584\r\n2022,Canarias,CAN,15-22,119,82,37\r\n2022,Canarias,CAN,≥23,8,8,0\r\n2023,Canarias,CAN,≤8,3476,149,3327\r\n2023,Canarias,CAN,9-14,1352,105,1247\r\n2023,Canarias,CAN,15-22,110,65,45\r\n2023,Canarias,CAN,≥23,15,15,0\r\n2024,Canarias,CAN,≤8,3854,1090,2764\r\n2024,Canarias,CAN,9-14,1155,302,853\r\n2024,Canarias,CAN,15-22,100,64,36\r\n2024,Canarias,CAN,≥23,6,6,0\r\n2025,Canarias,CAN,≤8,3507,970,2537\r\n2025,Canarias,CAN,9-14,1107,294,813\r\n2025,Canarias,CAN,15-22,117,63,54\r\n2025,Canarias,CAN,≥23,9,9,0\r\n2014,Cantabria,CNT,≤8,646,1,645\r\n2014,Cantabria,CNT,9-14,202,11,191\r\n2014,Cantabria,CNT,15-22,72,55,17\r\n2014,Cantabria,CNT,≥23,4,0,4\r\n2015,Cantabria,CNT,≤8,654,6,648\r\n2015,Cantabria,CNT,9-14,234,10,224\r\n2015,Cantabria,CNT,15-22,51,42,9\r\n2015,Cantabria,CNT,≥23,3,0,3\r\n2016,Cantabria,CNT,≤8,601,1,600\r\n2016,Cantabria,CNT,9-14,193,15,178\r\n2016,Cantabria,CNT,15-22,54,42,12\r\n2016,Cantabria,CNT,≥23,0,0,0\r\n2017,Cantabria,CNT,≤8,532,5,527\r\n2017,Cantabria,CNT,9-14,215,18,197\r\n2017,Cantabria,CNT,15-22,47,34,13\r\n2017,Cantabria,CNT,≥23,1,1,0\r\n2018,Cantabria,CNT,≤8,580,189,391\r\n2018,Cantabria,CNT,9-14,158,32,126\r\n2018,Cantabria,CNT,15-22,32,28,4\r\n2018,Cantabria,CNT,≥23,1,1,0\r\n2019,Cantabria,CNT,≤8,618,282,336\r\n2019,Cantabria,CNT,9-14,173,33,140\r\n2019,Cantabria,CNT,15-22,37,26,11\r\n2019,Cantabria,CNT,≥23,1,1,0\r\n2020,Cantabria,CNT,≤8,572,381,191\r\n2020,Cantabria,CNT,9-14,152,58,94\r\n2020,Cantabria,CNT,15-22,35,28,7\r\n2020,Cantabria,CNT,≥23,1,1,0\r\n2021,Cantabria,CNT,≤8,636,472,164\r\n2021,Cantabria,CNT,9-14,158,64,94\r\n2021,Cantabria,CNT,15-22,28,17,11\r\n2021,Cantabria,CNT,≥23,2,2,0\r\n2022,Cantabria,CNT,≤8,678,542,136\r\n2022,Cantabria,CNT,9-14,155,66,89\r\n2022,Cantabria,CNT,15-22,29,21,8\r\n2022,Cantabria,CNT,≥23,2,2,0\r\n2023,Cantabria,CNT,≤8,743,708,35\r\n2023,Cantabria,CNT,9-14,140,80,60\r\n2023,Cantabria,CNT,15-22,30,23,7\r\n2023,Cantabria,CNT,≥23,2,2,0\r\n2024,Cantabria,CNT,≤8,820,777,43\r\n2024,Cantabria,CNT,9-14,138,77,61\r\n2024,Cantabria,CNT,15-22,30,20,10\r\n2024,Cantabria,CNT,≥23,3,3,0\r\n2025,Cantabria,CNT,≤8,800,753,47\r\n2025,Cantabria,CNT,9-14,172,114,58\r\n2025,Cantabria,CNT,15-22,47,27,20\r\n2025,Cantabria,CNT,≥23,2,2,0\r\n2014,Castilla y León,CYL,≤8,1506,5,1501\r\n2014,Castilla y León,CYL,9-14,852,4,848\r\n2014,Castilla y León,CYL,15-22,243,3,240\r\n2014,Castilla y León,CYL,≥23,14,0,14\r\n2015,Castilla y León,CYL,≤8,1459,14,1445\r\n2015,Castilla y León,CYL,9-14,943,13,930\r\n2015,Castilla y León,CYL,15-22,243,5,238\r\n2015,Castilla y León,CYL,≥23,7,0,7\r\n2016,Castilla y León,CYL,≤8,1428,7,1421\r\n2016,Castilla y León,CYL,9-14,841,4,837\r\n2016,Castilla y León,CYL,15-22,206,2,204\r\n2016,Castilla y León,CYL,≥23,15,1,14\r\n2017,Castilla y León,CYL,≤8,1533,4,1529\r\n2017,Castilla y León,CYL,9-14,780,2,778\r\n2017,Castilla y León,CYL,15-22,208,1,207\r\n2017,Castilla y León,CYL,≥23,10,0,10\r\n2018,Castilla y León,CYL,≤8,1574,22,1552\r\n2018,Castilla y León,CYL,9-14,783,26,757\r\n2018,Castilla y León,CYL,15-22,190,1,189\r\n2018,Castilla y León,CYL,≥23,4,0,4\r\n2019,Castilla y León,CYL,≤8,1653,32,1621\r\n2019,Castilla y León,CYL,9-14,841,21,820\r\n2019,Castilla y León,CYL,15-22,169,3,166\r\n2019,Castilla y León,CYL,≥23,11,1,10\r\n2020,Castilla y León,CYL,≤8,1568,42,1526\r\n2020,Castilla y León,CYL,9-14,696,15,681\r\n2020,Castilla y León,CYL,15-22,151,3,148\r\n2020,Castilla y León,CYL,≥23,6,0,6\r\n2021,Castilla y León,CYL,≤8,1710,47,1663\r\n2021,Castilla y León,CYL,9-14,702,11,691\r\n2021,Castilla y León,CYL,15-22,175,2,173\r\n2021,Castilla y León,CYL,≥23,10,0,10\r\n2022,Castilla y León,CYL,≤8,1885,216,1669\r\n2022,Castilla y León,CYL,9-14,755,28,727\r\n2022,Castilla y León,CYL,15-22,186,4,182\r\n2022,Castilla y León,CYL,≥23,13,0,13\r\n2023,Castilla y León,CYL,≤8,2126,240,1886\r\n2023,Castilla y León,CYL,9-14,832,36,796\r\n2023,Castilla y León,CYL,15-22,133,1,132\r\n2023,Castilla y León,CYL,≥23,5,0,5\r\n2024,Castilla y León,CYL,≤8,2222,416,1806\r\n2024,Castilla y León,CYL,9-14,802,68,734\r\n2024,Castilla y León,CYL,15-22,143,6,137\r\n2024,Castilla y León,CYL,≥23,8,1,7\r\n2025,Castilla y León,CYL,≤8,2313,575,1738\r\n2025,Castilla y León,CYL,9-14,803,101,702\r\n2025,Castilla y León,CYL,15-22,141,6,135\r\n2025,Castilla y León,CYL,≥23,10,0,10\r\n2014,Castilla-La Mancha,CLM,≤8,2311,0,2311\r\n2014,Castilla-La Mancha,CLM,9-14,705,0,705\r\n2014,Castilla-La Mancha,CLM,15-22,208,0,208\r\n2014,Castilla-La Mancha,CLM,≥23,2,0,2\r\n2015,Castilla-La Mancha,CLM,≤8,2076,1,2075\r\n2015,Castilla-La Mancha,CLM,9-14,701,0,701\r\n2015,Castilla-La Mancha,CLM,15-22,212,2,210\r\n2015,Castilla-La Mancha,CLM,≥23,7,0,7\r\n2016,Castilla-La Mancha,CLM,≤8,2054,0,2054\r\n2016,Castilla-La Mancha,CLM,9-14,709,0,709\r\n2016,Castilla-La Mancha,CLM,15-22,182,0,182\r\n2016,Castilla-La Mancha,CLM,≥23,12,0,12\r\n2017,Castilla-La Mancha,CLM,≤8,2189,0,2189\r\n2017,Castilla-La Mancha,CLM,9-14,659,1,658\r\n2017,Castilla-La Mancha,CLM,15-22,173,1,172\r\n2017,Castilla-La Mancha,CLM,≥23,2,0,2\r\n2018,Castilla-La Mancha,CLM,≤8,2102,3,2099\r\n2018,Castilla-La Mancha,CLM,9-14,687,0,687\r\n2018,Castilla-La Mancha,CLM,15-22,181,2,179\r\n2018,Castilla-La Mancha,CLM,≥23,8,0,8\r\n2019,Castilla-La Mancha,CLM,≤8,2292,3,2289\r\n2019,Castilla-La Mancha,CLM,9-14,707,1,706\r\n2019,Castilla-La Mancha,CLM,15-22,180,1,179\r\n2019,Castilla-La Mancha,CLM,≥23,7,0,7\r\n2020,Castilla-La Mancha,CLM,≤8,2110,0,2110\r\n2020,Castilla-La Mancha,CLM,9-14,644,0,644\r\n2020,Castilla-La Mancha,CLM,15-22,147,1,146\r\n2020,Castilla-La Mancha,CLM,≥23,9,0,9\r\n2021,Castilla-La Mancha,CLM,≤8,2262,2,2260\r\n2021,Castilla-La Mancha,CLM,9-14,766,0,766\r\n2021,Castilla-La Mancha,CLM,15-22,167,0,167\r\n2021,Castilla-La Mancha,CLM,≥23,8,0,8\r\n2022,Castilla-La Mancha,CLM,≤8,2346,0,2346\r\n2022,Castilla-La Mancha,CLM,9-14,766,1,765\r\n2022,Castilla-La Mancha,CLM,15-22,175,1,174\r\n2022,Castilla-La Mancha,CLM,≥23,7,0,7\r\n2023,Castilla-La Mancha,CLM,≤8,2554,4,2550\r\n2023,Castilla-La Mancha,CLM,9-14,850,0,850\r\n2023,Castilla-La Mancha,CLM,15-22,167,1,166\r\n2023,Castilla-La Mancha,CLM,≥23,7,0,7\r\n2024,Castilla-La Mancha,CLM,≤8,2572,1,2571\r\n2024,Castilla-La Mancha,CLM,9-14,821,0,821\r\n2024,Castilla-La Mancha,CLM,15-22,177,0,177\r\n2024,Castilla-La Mancha,CLM,≥23,9,0,9\r\n2025,Castilla-La Mancha,CLM,≤8,2709,2,2707\r\n2025,Castilla-La Mancha,CLM,9-14,879,0,879\r\n2025,Castilla-La Mancha,CLM,15-22,144,0,144\r\n2025,Castilla-La Mancha,CLM,≥23,3,0,3\r\n2014,Cataluña,CAT,≤8,13700,5307,8393\r\n2014,Cataluña,CAT,9-14,3698,244,3454\r\n2014,Cataluña,CAT,15-22,783,326,457\r\n2014,Cataluña,CAT,≥23,0,0,0\r\n2015,Cataluña,CAT,≤8,14081,6615,7466\r\n2015,Cataluña,CAT,9-14,3641,305,3336\r\n2015,Cataluña,CAT,15-22,755,333,422\r\n2015,Cataluña,CAT,≥23,0,0,0\r\n2016,Cataluña,CAT,≤8,14111,6933,7178\r\n2016,Cataluña,CAT,9-14,3663,557,3106\r\n2016,Cataluña,CAT,15-22,710,276,434\r\n2016,Cataluña,CAT,≥23,64,61,3\r\n2017,Cataluña,CAT,≤8,14223,7016,7207\r\n2017,Cataluña,CAT,9-14,3594,494,3100\r\n2017,Cataluña,CAT,15-22,788,273,515\r\n2017,Cataluña,CAT,≥23,45,44,1\r\n2018,Cataluña,CAT,≤8,15063,8057,7006\r\n2018,Cataluña,CAT,9-14,3809,616,3193\r\n2018,Cataluña,CAT,15-22,781,260,521\r\n2018,Cataluña,CAT,≥23,55,54,1\r\n2019,Cataluña,CAT,≤8,15961,8677,7284\r\n2019,Cataluña,CAT,9-14,3860,582,3278\r\n2019,Cataluña,CAT,15-22,880,281,599\r\n2019,Cataluña,CAT,≥23,57,54,3\r\n2020,Cataluña,CAT,≤8,14846,8443,6403\r\n2020,Cataluña,CAT,9-14,3338,511,2827\r\n2020,Cataluña,CAT,15-22,742,255,487\r\n2020,Cataluña,CAT,≥23,38,37,1\r\n2021,Cataluña,CAT,≤8,14789,8783,6006\r\n2021,Cataluña,CAT,9-14,3147,592,2555\r\n2021,Cataluña,CAT,15-22,765,268,497\r\n2021,Cataluña,CAT,≥23,40,39,1\r\n2022,Cataluña,CAT,≤8,16380,9594,6786\r\n2022,Cataluña,CAT,9-14,3469,829,2640\r\n2022,Cataluña,CAT,15-22,879,290,589\r\n2022,Cataluña,CAT,≥23,62,56,6\r\n2023,Cataluña,CAT,≤8,17198,10305,6893\r\n2023,Cataluña,CAT,9-14,3218,916,2302\r\n2023,Cataluña,CAT,15-22,719,251,468\r\n2023,Cataluña,CAT,≥23,40,37,3\r\n2024,Cataluña,CAT,≤8,17728,10711,7017\r\n2024,Cataluña,CAT,9-14,3278,1000,2278\r\n2024,Cataluña,CAT,15-22,712,248,464\r\n2024,Cataluña,CAT,≥23,43,41,2\r\n2025,Cataluña,CAT,≤8,17710,10727,6983\r\n2025,Cataluña,CAT,9-14,3250,1046,2204\r\n2025,Cataluña,CAT,15-22,783,323,460\r\n2025,Cataluña,CAT,≥23,51,50,1\r\n2014,C. de Madrid,MAD,≤8,11558,2,11556\r\n2014,C. de Madrid,MAD,9-14,3913,1,3912\r\n2014,C. de Madrid,MAD,15-22,1041,7,1034\r\n2014,C. de Madrid,MAD,≥23,25,0,25\r\n2015,C. de Madrid,MAD,≤8,11338,2,11336\r\n2015,C. de Madrid,MAD,9-14,3809,2,3807\r\n2015,C. de Madrid,MAD,15-22,971,3,968\r\n2015,C. de Madrid,MAD,≥23,21,0,21\r\n2016,C. de Madrid,MAD,≤8,11206,3,11203\r\n2016,C. de Madrid,MAD,9-14,3825,0,3825\r\n2016,C. de Madrid,MAD,15-22,928,6,922\r\n2016,C. de Madrid,MAD,≥23,28,0,28\r\n2017,C. de Madrid,MAD,≤8,11953,3,11950\r\n2017,C. de Madrid,MAD,9-14,3810,0,3810\r\n2017,C. de Madrid,MAD,15-22,873,3,870\r\n2017,C. de Madrid,MAD,≥23,16,0,16\r\n2018,C. de Madrid,MAD,≤8,11666,1,11665\r\n2018,C. de Madrid,MAD,9-14,3774,0,3774\r\n2018,C. de Madrid,MAD,15-22,882,3,879\r\n2018,C. de Madrid,MAD,≥23,8,0,8\r\n2019,C. de Madrid,MAD,≤8,11947,3,11944\r\n2019,C. de Madrid,MAD,9-14,3999,0,3999\r\n2019,C. de Madrid,MAD,15-22,890,1,889\r\n2019,C. de Madrid,MAD,≥23,16,0,16\r\n2020,C. de Madrid,MAD,≤8,10196,3,10193\r\n2020,C. de Madrid,MAD,9-14,3287,0,3287\r\n2020,C. de Madrid,MAD,15-22,755,0,755\r\n2020,C. de Madrid,MAD,≥23,16,0,16\r\n2021,C. de Madrid,MAD,≤8,10728,0,10728\r\n2021,C. de Madrid,MAD,9-14,3643,0,3643\r\n2021,C. de Madrid,MAD,15-22,804,2,802\r\n2021,C. de Madrid,MAD,≥23,13,0,13\r\n2022,C. de Madrid,MAD,≤8,11825,1,11824\r\n2022,C. de Madrid,MAD,9-14,3858,16,3842\r\n2022,C. de Madrid,MAD,15-22,892,40,852\r\n2022,C. de Madrid,MAD,≥23,17,4,13\r\n2023,C. de Madrid,MAD,≤8,12884,13,12871\r\n2023,C. de Madrid,MAD,9-14,4127,37,4090\r\n2023,C. de Madrid,MAD,15-22,844,18,826\r\n2023,C. de Madrid,MAD,≥23,15,3,12\r\n2024,C. de Madrid,MAD,≤8,13441,7,13434\r\n2024,C. de Madrid,MAD,9-14,3909,35,3874\r\n2024,C. de Madrid,MAD,15-22,783,43,740\r\n2024,C. de Madrid,MAD,≥23,16,1,15\r\n2025,C. de Madrid,MAD,≤8,12407,11,12396\r\n2025,C. de Madrid,MAD,9-14,4097,36,4061\r\n2025,C. de Madrid,MAD,15-22,780,48,732\r\n2025,C. de Madrid,MAD,≥23,18,9,9\r\n2014,C. Valenciana,VAL,≤8,5837,1,5836\r\n2014,C. Valenciana,VAL,9-14,1991,26,1965\r\n2014,C. Valenciana,VAL,15-22,418,125,293\r\n2014,C. Valenciana,VAL,≥23,27,12,15\r\n2015,C. Valenciana,VAL,≤8,5741,3,5738\r\n2015,C. Valenciana,VAL,9-14,2090,31,2059\r\n2015,C. Valenciana,VAL,15-22,391,124,267\r\n2015,C. Valenciana,VAL,≥23,23,14,9\r\n2016,C. Valenciana,VAL,≤8,5825,331,5494\r\n2016,C. Valenciana,VAL,9-14,2013,119,1894\r\n2016,C. Valenciana,VAL,15-22,397,159,238\r\n2016,C. Valenciana,VAL,≥23,31,18,13\r\n2017,C. Valenciana,VAL,≤8,6042,431,5611\r\n2017,C. Valenciana,VAL,9-14,2030,109,1921\r\n2017,C. Valenciana,VAL,15-22,379,148,231\r\n2017,C. Valenciana,VAL,≥23,13,8,5\r\n2018,C. Valenciana,VAL,≤8,5928,381,5547\r\n2018,C. Valenciana,VAL,9-14,2038,106,1932\r\n2018,C. Valenciana,VAL,15-22,301,125,176\r\n2018,C. Valenciana,VAL,≥23,17,7,10\r\n2019,C. Valenciana,VAL,≤8,5988,499,5489\r\n2019,C. Valenciana,VAL,9-14,2295,134,2161\r\n2019,C. Valenciana,VAL,15-22,221,86,135\r\n2019,C. Valenciana,VAL,≥23,19,10,9\r\n2020,C. Valenciana,VAL,≤8,5407,409,4998\r\n2020,C. Valenciana,VAL,9-14,1822,108,1714\r\n2020,C. Valenciana,VAL,15-22,270,105,165\r\n2020,C. Valenciana,VAL,≥23,11,5,6\r\n2021,C. Valenciana,VAL,≤8,5795,474,5321\r\n2021,C. Valenciana,VAL,9-14,1975,117,1858\r\n2021,C. Valenciana,VAL,15-22,231,91,140\r\n2021,C. Valenciana,VAL,≥23,12,4,8\r\n2022,C. Valenciana,VAL,≤8,6332,568,5764\r\n2022,C. Valenciana,VAL,9-14,2002,142,1860\r\n2022,C. Valenciana,VAL,15-22,284,130,154\r\n2022,C. Valenciana,VAL,≥23,13,6,7\r\n2023,C. Valenciana,VAL,≤8,7060,622,6438\r\n2023,C. Valenciana,VAL,9-14,1890,139,1751\r\n2023,C. Valenciana,VAL,15-22,260,101,159\r\n2023,C. Valenciana,VAL,≥23,21,11,10\r\n2024,C. Valenciana,VAL,≤8,7724,773,6951\r\n2024,C. Valenciana,VAL,9-14,2090,130,1960\r\n2024,C. Valenciana,VAL,15-22,251,95,156\r\n2024,C. Valenciana,VAL,≥23,12,5,7\r\n2025,C. Valenciana,VAL,≤8,8172,865,7307\r\n2025,C. Valenciana,VAL,9-14,2216,161,2055\r\n2025,C. Valenciana,VAL,15-22,319,148,171\r\n2025,C. Valenciana,VAL,≥23,11,8,3\r\n2014,Extremadura,EXT,≤8,831,0,831\r\n2014,Extremadura,EXT,9-14,347,0,347\r\n2014,Extremadura,EXT,15-22,103,0,103\r\n2014,Extremadura,EXT,≥23,5,0,5\r\n2015,Extremadura,EXT,≤8,764,1,763\r\n2015,Extremadura,EXT,9-14,335,0,335\r\n2015,Extremadura,EXT,15-22,99,0,99\r\n2015,Extremadura,EXT,≥23,8,0,8\r\n2016,Extremadura,EXT,≤8,760,0,760\r\n2016,Extremadura,EXT,9-14,386,0,386\r\n2016,Extremadura,EXT,15-22,87,0,87\r\n2016,Extremadura,EXT,≥23,7,0,7\r\n2017,Extremadura,EXT,≤8,746,1,745\r\n2017,Extremadura,EXT,9-14,373,0,373\r\n2017,Extremadura,EXT,15-22,89,0,89\r\n2017,Extremadura,EXT,≥23,6,0,6\r\n2018,Extremadura,EXT,≤8,815,0,815\r\n2018,Extremadura,EXT,9-14,364,0,364\r\n2018,Extremadura,EXT,15-22,98,0,98\r\n2018,Extremadura,EXT,≥23,6,0,6\r\n2019,Extremadura,EXT,≤8,789,0,789\r\n2019,Extremadura,EXT,9-14,368,0,368\r\n2019,Extremadura,EXT,15-22,44,0,44\r\n2019,Extremadura,EXT,≥23,6,0,6\r\n2020,Extremadura,EXT,≤8,751,0,751\r\n2020,Extremadura,EXT,9-14,339,0,339\r\n2020,Extremadura,EXT,15-22,84,0,84\r\n2020,Extremadura,EXT,≥23,6,0,6\r\n2021,Extremadura,EXT,≤8,848,0,848\r\n2021,Extremadura,EXT,9-14,341,0,341\r\n2021,Extremadura,EXT,15-22,92,0,92\r\n2021,Extremadura,EXT,≥23,3,0,3\r\n2022,Extremadura,EXT,≤8,869,0,869\r\n2022,Extremadura,EXT,9-14,384,0,384\r\n2022,Extremadura,EXT,15-22,79,0,79\r\n2022,Extremadura,EXT,≥23,6,0,6\r\n2023,Extremadura,EXT,≤8,952,0,952\r\n2023,Extremadura,EXT,9-14,339,0,339\r\n2023,Extremadura,EXT,15-22,69,0,69\r\n2023,Extremadura,EXT,≥23,2,0,2\r\n2024,Extremadura,EXT,≤8,1107,0,1107\r\n2024,Extremadura,EXT,9-14,291,0,291\r\n2024,Extremadura,EXT,15-22,84,0,84\r\n2024,Extremadura,EXT,≥23,5,0,5\r\n2025,Extremadura,EXT,≤8,1080,2,1078\r\n2025,Extremadura,EXT,9-14,337,0,337\r\n2025,Extremadura,EXT,15-22,58,0,58\r\n2025,Extremadura,EXT,≥23,6,0,6\r\n2014,Illes Balears,BAL,≤8,2207,804,1403\r\n2014,Illes Balears,BAL,9-14,593,147,446\r\n2014,Illes Balears,BAL,15-22,115,42,73\r\n2014,Illes Balears,BAL,≥23,1,0,1\r\n2015,Illes Balears,BAL,≤8,2358,886,1472\r\n2015,Illes Balears,BAL,9-14,554,133,421\r\n2015,Illes Balears,BAL,15-22,103,49,54\r\n2015,Illes Balears,BAL,≥23,0,0,0\r\n2016,Illes Balears,BAL,≤8,2374,943,1431\r\n2016,Illes Balears,BAL,9-14,589,114,475\r\n2016,Illes Balears,BAL,15-22,109,36,73\r\n2016,Illes Balears,BAL,≥23,3,2,1\r\n2017,Illes Balears,BAL,≤8,2526,1053,1473\r\n2017,Illes Balears,BAL,9-14,589,166,423\r\n2017,Illes Balears,BAL,15-22,105,34,71\r\n2017,Illes Balears,BAL,≥23,1,1,0\r\n2018,Illes Balears,BAL,≤8,2648,1103,1545\r\n2018,Illes Balears,BAL,9-14,557,156,401\r\n2018,Illes Balears,BAL,15-22,106,41,65\r\n2018,Illes Balears,BAL,≥23,3,2,1\r\n2019,Illes Balears,BAL,≤8,2652,1090,1562\r\n2019,Illes Balears,BAL,9-14,588,154,434\r\n2019,Illes Balears,BAL,15-22,100,36,64\r\n2019,Illes Balears,BAL,≥23,0,0,0\r\n2020,Illes Balears,BAL,≤8,2312,1012,1300\r\n2020,Illes Balears,BAL,9-14,478,123,355\r\n2020,Illes Balears,BAL,15-22,89,34,55\r\n2020,Illes Balears,BAL,≥23,1,1,0\r\n2021,Illes Balears,BAL,≤8,2255,1023,1232\r\n2021,Illes Balears,BAL,9-14,440,122,318\r\n2021,Illes Balears,BAL,15-22,66,24,42\r\n2021,Illes Balears,BAL,≥23,7,6,1\r\n2022,Illes Balears,BAL,≤8,2507,1158,1349\r\n2022,Illes Balears,BAL,9-14,509,150,359\r\n2022,Illes Balears,BAL,15-22,65,26,39\r\n2022,Illes Balears,BAL,≥23,3,3,0\r\n2023,Illes Balears,BAL,≤8,2677,1302,1375\r\n2023,Illes Balears,BAL,9-14,486,155,331\r\n2023,Illes Balears,BAL,15-22,71,35,36\r\n2023,Illes Balears,BAL,≥23,3,3,0\r\n2024,Illes Balears,BAL,≤8,2764,1300,1464\r\n2024,Illes Balears,BAL,9-14,491,177,314\r\n2024,Illes Balears,BAL,15-22,87,40,47\r\n2024,Illes Balears,BAL,≥23,5,3,2\r\n2025,Illes Balears,BAL,≤8,2548,1757,791\r\n2025,Illes Balears,BAL,9-14,605,276,329\r\n2025,Illes Balears,BAL,15-22,59,35,24\r\n2025,Illes Balears,BAL,≥23,3,3,0\r\n2014,Galicia,GAL,≤8,2322,204,2118\r\n2014,Galicia,GAL,9-14,872,23,849\r\n2014,Galicia,GAL,15-22,151,34,117\r\n2014,Galicia,GAL,≥23,6,0,6\r\n2015,Galicia,GAL,≤8,2182,198,1984\r\n2015,Galicia,GAL,9-14,856,34,822\r\n2015,Galicia,GAL,15-22,169,39,130\r\n2015,Galicia,GAL,≥23,6,0,6\r\n2016,Galicia,GAL,≤8,2214,295,1919\r\n2016,Galicia,GAL,9-14,767,32,735\r\n2016,Galicia,GAL,15-22,151,20,131\r\n2016,Galicia,GAL,≥23,8,5,3\r\n2017,Galicia,GAL,≤8,2170,414,1756\r\n2017,Galicia,GAL,9-14,741,28,713\r\n2017,Galicia,GAL,15-22,167,53,114\r\n2017,Galicia,GAL,≥23,4,4,0\r\n2018,Galicia,GAL,≤8,2071,493,1578\r\n2018,Galicia,GAL,9-14,738,45,693\r\n2018,Galicia,GAL,15-22,145,37,108\r\n2018,Galicia,GAL,≥23,4,4,0\r\n2019,Galicia,GAL,≤8,2069,497,1572\r\n2019,Galicia,GAL,9-14,694,46,648\r\n2019,Galicia,GAL,15-22,104,29,75\r\n2019,Galicia,GAL,≥23,1,1,0\r\n2020,Galicia,GAL,≤8,1879,526,1353\r\n2020,Galicia,GAL,9-14,534,17,517\r\n2020,Galicia,GAL,15-22,76,20,56\r\n2020,Galicia,GAL,≥23,1,1,0\r\n2021,Galicia,GAL,≤8,1677,454,1223\r\n2021,Galicia,GAL,9-14,541,29,512\r\n2021,Galicia,GAL,15-22,65,20,45\r\n2021,Galicia,GAL,≥23,1,1,0\r\n2022,Galicia,GAL,≤8,2254,1131,1123\r\n2022,Galicia,GAL,9-14,626,72,554\r\n2022,Galicia,GAL,15-22,94,46,48\r\n2022,Galicia,GAL,≥23,1,1,0\r\n2023,Galicia,GAL,≤8,2342,1510,832\r\n2023,Galicia,GAL,9-14,609,96,513\r\n2023,Galicia,GAL,15-22,119,71,48\r\n2023,Galicia,GAL,≥23,5,5,0\r\n2024,Galicia,GAL,≤8,2860,2358,502\r\n2024,Galicia,GAL,9-14,632,347,285\r\n2024,Galicia,GAL,15-22,152,100,52\r\n2024,Galicia,GAL,≥23,6,6,0\r\n2025,Galicia,GAL,≤8,3425,2946,479\r\n2025,Galicia,GAL,9-14,692,472,220\r\n2025,Galicia,GAL,15-22,149,131,18\r\n2025,Galicia,GAL,≥23,3,3,0\r\n2014,La Rioja,RIO,≤8,167,67,100\r\n2014,La Rioja,RIO,9-14,163,81,82\r\n2014,La Rioja,RIO,15-22,31,19,12\r\n2014,La Rioja,RIO,≥23,2,0,2\r\n2015,La Rioja,RIO,≤8,162,0,162\r\n2015,La Rioja,RIO,9-14,152,3,149\r\n2015,La Rioja,RIO,15-22,36,23,13\r\n2015,La Rioja,RIO,≥23,1,0,1\r\n2016,La Rioja,RIO,≤8,177,0,177\r\n2016,La Rioja,RIO,9-14,164,6,158\r\n2016,La Rioja,RIO,15-22,32,18,14\r\n2016,La Rioja,RIO,≥23,2,2,0\r\n2017,La Rioja,RIO,≤8,179,0,179\r\n2017,La Rioja,RIO,9-14,160,8,152\r\n2017,La Rioja,RIO,15-22,37,17,20\r\n2017,La Rioja,RIO,≥23,1,1,0\r\n2018,La Rioja,RIO,≤8,181,4,177\r\n2018,La Rioja,RIO,9-14,170,10,160\r\n2018,La Rioja,RIO,15-22,29,19,10\r\n2018,La Rioja,RIO,≥23,1,1,0\r\n2019,La Rioja,RIO,≤8,166,2,164\r\n2019,La Rioja,RIO,9-14,151,5,146\r\n2019,La Rioja,RIO,15-22,19,8,11\r\n2019,La Rioja,RIO,≥23,3,3,0\r\n2020,La Rioja,RIO,≤8,156,1,155\r\n2020,La Rioja,RIO,9-14,140,4,136\r\n2020,La Rioja,RIO,15-22,18,7,11\r\n2020,La Rioja,RIO,≥23,6,6,0\r\n2021,La Rioja,RIO,≤8,163,0,163\r\n2021,La Rioja,RIO,9-14,152,2,150\r\n2021,La Rioja,RIO,15-22,17,9,8\r\n2021,La Rioja,RIO,≥23,0,0,0\r\n2022,La Rioja,RIO,≤8,171,2,169\r\n2022,La Rioja,RIO,9-14,156,4,152\r\n2022,La Rioja,RIO,15-22,28,18,10\r\n2022,La Rioja,RIO,≥23,3,3,0\r\n2023,La Rioja,RIO,≤8,325,268,57\r\n2023,La Rioja,RIO,9-14,98,19,79\r\n2023,La Rioja,RIO,15-22,19,13,6\r\n2023,La Rioja,RIO,≥23,4,4,0\r\n2024,La Rioja,RIO,≤8,368,341,27\r\n2024,La Rioja,RIO,9-14,100,18,82\r\n2024,La Rioja,RIO,15-22,22,13,9\r\n2024,La Rioja,RIO,≥23,4,4,0\r\n2025,La Rioja,RIO,≤8,349,332,17\r\n2025,La Rioja,RIO,9-14,91,31,60\r\n2025,La Rioja,RIO,15-22,12,7,5\r\n2025,La Rioja,RIO,≥23,2,2,0\r\n2014,Navarra,NAV,≤8,644,536,108\r\n2014,Navarra,NAV,9-14,203,177,26\r\n2014,Navarra,NAV,15-22,53,5,48\r\n2014,Navarra,NAV,≥23,1,0,1\r\n2015,Navarra,NAV,≤8,652,3,649\r\n2015,Navarra,NAV,9-14,200,1,199\r\n2015,Navarra,NAV,15-22,68,5,63\r\n2015,Navarra,NAV,≥23,2,0,2\r\n2016,Navarra,NAV,≤8,667,4,663\r\n2016,Navarra,NAV,9-14,209,1,208\r\n2016,Navarra,NAV,15-22,47,1,46\r\n2016,Navarra,NAV,≥23,1,0,1\r\n2017,Navarra,NAV,≤8,664,27,637\r\n2017,Navarra,NAV,9-14,179,4,175\r\n2017,Navarra,NAV,15-22,53,34,19\r\n2017,Navarra,NAV,≥23,2,2,0\r\n2018,Navarra,NAV,≤8,691,213,478\r\n2018,Navarra,NAV,9-14,183,6,177\r\n2018,Navarra,NAV,15-22,35,13,22\r\n2018,Navarra,NAV,≥23,3,2,1\r\n2019,Navarra,NAV,≤8,702,219,483\r\n2019,Navarra,NAV,9-14,204,15,189\r\n2019,Navarra,NAV,15-22,61,48,13\r\n2019,Navarra,NAV,≥23,0,0,0\r\n2020,Navarra,NAV,≤8,661,184,477\r\n2020,Navarra,NAV,9-14,168,14,154\r\n2020,Navarra,NAV,15-22,59,42,17\r\n2020,Navarra,NAV,≥23,0,0,0\r\n2021,Navarra,NAV,≤8,735,236,499\r\n2021,Navarra,NAV,9-14,175,21,154\r\n2021,Navarra,NAV,15-22,47,39,8\r\n2021,Navarra,NAV,≥23,0,0,0\r\n2022,Navarra,NAV,≤8,806,290,516\r\n2022,Navarra,NAV,9-14,208,19,189\r\n2022,Navarra,NAV,15-22,37,28,9\r\n2022,Navarra,NAV,≥23,1,1,0\r\n2023,Navarra,NAV,≤8,846,546,300\r\n2023,Navarra,NAV,9-14,153,18,135\r\n2023,Navarra,NAV,15-22,53,44,9\r\n2023,Navarra,NAV,≥23,2,2,0\r\n2024,Navarra,NAV,≤8,826,707,119\r\n2024,Navarra,NAV,9-14,146,19,127\r\n2024,Navarra,NAV,15-22,41,31,10\r\n2024,Navarra,NAV,≥23,4,4,0\r\n2025,Navarra,NAV,≤8,927,777,150\r\n2025,Navarra,NAV,9-14,159,25,134\r\n2025,Navarra,NAV,15-22,47,37,10\r\n2025,Navarra,NAV,≥23,3,3,0\r\n2014,País Vasco,EUS,≤8,2512,6,2506\r\n2014,País Vasco,EUS,9-14,708,92,616\r\n2014,País Vasco,EUS,15-22,163,122,41\r\n2014,País Vasco,EUS,≥23,7,7,0\r\n2015,País Vasco,EUS,≤8,2531,3,2528\r\n2015,País Vasco,EUS,9-14,725,78,647\r\n2015,País Vasco,EUS,15-22,157,109,48\r\n2015,País Vasco,EUS,≥23,0,0,0\r\n2016,País Vasco,EUS,≤8,2534,5,2529\r\n2016,País Vasco,EUS,9-14,734,92,642\r\n2016,País Vasco,EUS,15-22,176,114,62\r\n2016,País Vasco,EUS,≥23,3,3,0\r\n2017,País Vasco,EUS,≤8,2590,1,2589\r\n2017,País Vasco,EUS,9-14,698,82,616\r\n2017,País Vasco,EUS,15-22,157,122,35\r\n2017,País Vasco,EUS,≥23,8,8,0\r\n2018,País Vasco,EUS,≤8,2750,4,2746\r\n2018,País Vasco,EUS,9-14,735,82,653\r\n2018,País Vasco,EUS,15-22,142,97,45\r\n2018,País Vasco,EUS,≥23,1,1,0\r\n2019,País Vasco,EUS,≤8,2834,2,2832\r\n2019,País Vasco,EUS,9-14,761,90,671\r\n2019,País Vasco,EUS,15-22,164,114,50\r\n2019,País Vasco,EUS,≥23,5,5,0\r\n2020,País Vasco,EUS,≤8,2544,3,2541\r\n2020,País Vasco,EUS,9-14,745,83,662\r\n2020,País Vasco,EUS,15-22,129,83,46\r\n2020,País Vasco,EUS,≥23,4,4,0\r\n2021,País Vasco,EUS,≤8,2775,1,2774\r\n2021,País Vasco,EUS,9-14,736,76,660\r\n2021,País Vasco,EUS,15-22,117,89,28\r\n2021,País Vasco,EUS,≥23,6,6,0\r\n2022,País Vasco,EUS,≤8,3023,2,3021\r\n2022,País Vasco,EUS,9-14,791,76,715\r\n2022,País Vasco,EUS,15-22,133,93,40\r\n2022,País Vasco,EUS,≥23,8,8,0\r\n2023,País Vasco,EUS,≤8,3300,15,3285\r\n2023,País Vasco,EUS,9-14,783,81,702\r\n2023,País Vasco,EUS,15-22,128,84,44\r\n2023,País Vasco,EUS,≥23,14,14,0\r\n2024,País Vasco,EUS,≤8,3317,12,3305\r\n2024,País Vasco,EUS,9-14,785,95,690\r\n2024,País Vasco,EUS,15-22,99,66,33\r\n2024,País Vasco,EUS,≥23,9,9,0\r\n2025,País Vasco,EUS,≤8,3162,5,3157\r\n2025,País Vasco,EUS,9-14,740,84,656\r\n2025,País Vasco,EUS,15-22,123,72,51\r\n2025,País Vasco,EUS,≥23,8,8,0\r\n2014,Región de Murcia,MUR,≤8,2391,0,2391\r\n2014,Región de Murcia,MUR,9-14,814,0,814\r\n2014,Región de Murcia,MUR,15-22,183,0,183\r\n2014,Región de Murcia,MUR,≥23,6,0,6\r\n2015,Región de Murcia,MUR,≤8,2446,0,2446\r\n2015,Región de Murcia,MUR,9-14,820,0,820\r\n2015,Región de Murcia,MUR,15-22,183,1,182\r\n2015,Región de Murcia,MUR,≥23,7,0,7\r\n2016,Región de Murcia,MUR,≤8,2333,0,2333\r\n2016,Región de Murcia,MUR,9-14,859,0,859\r\n2016,Región de Murcia,MUR,15-22,171,1,170\r\n2016,Región de Murcia,MUR,≥23,11,1,10\r\n2017,Región de Murcia,MUR,≤8,2369,0,2369\r\n2017,Región de Murcia,MUR,9-14,864,0,864\r\n2017,Región de Murcia,MUR,15-22,185,0,185\r\n2017,Región de Murcia,MUR,≥23,10,0,10\r\n2018,Región de Murcia,MUR,≤8,2377,0,2377\r\n2018,Región de Murcia,MUR,9-14,826,0,826\r\n2018,Región de Murcia,MUR,15-22,154,1,153\r\n2018,Región de Murcia,MUR,≥23,7,0,7\r\n2019,Región de Murcia,MUR,≤8,2425,0,2425\r\n2019,Región de Murcia,MUR,9-14,889,0,889\r\n2019,Región de Murcia,MUR,15-22,151,0,151\r\n2019,Región de Murcia,MUR,≥23,8,0,8\r\n2020,Región de Murcia,MUR,≤8,2316,0,2316\r\n2020,Región de Murcia,MUR,9-14,756,0,756\r\n2020,Región de Murcia,MUR,15-22,157,0,157\r\n2020,Región de Murcia,MUR,≥23,3,0,3\r\n2021,Región de Murcia,MUR,≤8,2447,0,2447\r\n2021,Región de Murcia,MUR,9-14,697,0,697\r\n2021,Región de Murcia,MUR,15-22,122,1,121\r\n2021,Región de Murcia,MUR,≥23,1,0,1\r\n2022,Región de Murcia,MUR,≤8,2547,1,2546\r\n2022,Región de Murcia,MUR,9-14,840,0,840\r\n2022,Región de Murcia,MUR,15-22,117,0,117\r\n2022,Región de Murcia,MUR,≥23,0,0,0\r\n2023,Región de Murcia,MUR,≤8,2714,0,2714\r\n2023,Región de Murcia,MUR,9-14,842,4,838\r\n2023,Región de Murcia,MUR,15-22,119,14,105\r\n2023,Región de Murcia,MUR,≥23,7,7,0\r\n2024,Región de Murcia,MUR,≤8,2762,0,2762\r\n2024,Región de Murcia,MUR,9-14,774,2,772\r\n2024,Región de Murcia,MUR,15-22,127,22,105\r\n2024,Región de Murcia,MUR,≥23,10,10,0\r\n2025,Región de Murcia,MUR,≤8,2726,2,2724\r\n2025,Región de Murcia,MUR,9-14,766,1,765\r\n2025,Región de Murcia,MUR,15-22,136,22,114\r\n2025,Región de Murcia,MUR,≥23,15,0,15\r\n2014,Ceuta,CEU,≤8,6,0,6\r\n2014,Ceuta,CEU,9-14,3,0,3\r\n2014,Ceuta,CEU,15-22,4,0,4\r\n2014,Ceuta,CEU,≥23,0,0,0\r\n2015,Ceuta,CEU,≤8,1,0,1\r\n2015,Ceuta,CEU,9-14,1,0,1\r\n2015,Ceuta,CEU,15-22,7,0,7\r\n2015,Ceuta,CEU,≥23,0,0,0\r\n2016,Ceuta,CEU,≤8,8,0,8\r\n2016,Ceuta,CEU,9-14,1,0,1\r\n2016,Ceuta,CEU,15-22,6,0,6\r\n2016,Ceuta,CEU,≥23,0,0,0\r\n2017,Ceuta,CEU,≤8,5,0,5\r\n2017,Ceuta,CEU,9-14,0,0,0\r\n2017,Ceuta,CEU,15-22,6,0,6\r\n2017,Ceuta,CEU,≥23,0,0,0\r\n2018,Ceuta,CEU,≤8,9,0,9\r\n2018,Ceuta,CEU,9-14,0,0,0\r\n2018,Ceuta,CEU,15-22,3,0,3\r\n2018,Ceuta,CEU,≥23,0,0,0\r\n2019,Ceuta,CEU,≤8,9,0,9\r\n2019,Ceuta,CEU,9-14,3,0,3\r\n2019,Ceuta,CEU,15-22,2,0,2\r\n2019,Ceuta,CEU,≥23,0,0,0\r\n2020,Ceuta,CEU,≤8,4,0,4\r\n2020,Ceuta,CEU,9-14,1,0,1\r\n2020,Ceuta,CEU,15-22,3,0,3\r\n2020,Ceuta,CEU,≥23,1,0,1\r\n2021,Ceuta,CEU,≤8,4,0,4\r\n2021,Ceuta,CEU,9-14,1,0,1\r\n2021,Ceuta,CEU,15-22,2,0,2\r\n2021,Ceuta,CEU,≥23,0,0,0\r\n2022,Ceuta,CEU,≤8,9,0,9\r\n2022,Ceuta,CEU,9-14,1,0,1\r\n2022,Ceuta,CEU,15-22,1,0,1\r\n2022,Ceuta,CEU,≥23,0,0,0\r\n2023,Ceuta,CEU,≤8,4,0,4\r\n2023,Ceuta,CEU,9-14,6,0,6\r\n2023,Ceuta,CEU,15-22,5,0,5\r\n2023,Ceuta,CEU,≥23,0,0,0\r\n2024,Ceuta,CEU,≤8,7,0,7\r\n2024,Ceuta,CEU,9-14,4,0,4\r\n2024,Ceuta,CEU,15-22,3,0,3\r\n2024,Ceuta,CEU,≥23,0,0,0\r\n2025,Ceuta,CEU,≤8,14,6,8\r\n2025,Ceuta,CEU,9-14,3,2,1\r\n2025,Ceuta,CEU,15-22,2,0,2\r\n2025,Ceuta,CEU,≥23,1,0,1\r\n2014,Melilla,MEL,≤8,65,0,65\r\n2014,Melilla,MEL,9-14,42,0,42\r\n2014,Melilla,MEL,15-22,3,0,3\r\n2014,Melilla,MEL,≥23,1,0,1\r\n2015,Melilla,MEL,≤8,41,0,41\r\n2015,Melilla,MEL,9-14,39,0,39\r\n2015,Melilla,MEL,15-22,4,0,4\r\n2015,Melilla,MEL,≥23,0,0,0\r\n2016,Melilla,MEL,≤8,68,1,67\r\n2016,Melilla,MEL,9-14,38,0,38\r\n2016,Melilla,MEL,15-22,2,0,2\r\n2016,Melilla,MEL,≥23,0,0,0\r\n2017,Melilla,MEL,≤8,50,0,50\r\n2017,Melilla,MEL,9-14,48,0,48\r\n2017,Melilla,MEL,15-22,6,0,6\r\n2017,Melilla,MEL,≥23,0,0,0\r\n2018,Melilla,MEL,≤8,58,0,58\r\n2018,Melilla,MEL,9-14,45,0,45\r\n2018,Melilla,MEL,15-22,6,0,6\r\n2018,Melilla,MEL,≥23,0,0,0\r\n2019,Melilla,MEL,≤8,37,0,37\r\n2019,Melilla,MEL,9-14,24,0,24\r\n2019,Melilla,MEL,15-22,3,0,3\r\n2019,Melilla,MEL,≥23,0,0,0\r\n2020,Melilla,MEL,≤8,41,0,41\r\n2020,Melilla,MEL,9-14,14,0,14\r\n2020,Melilla,MEL,15-22,2,0,2\r\n2020,Melilla,MEL,≥23,0,0,0\r\n2021,Melilla,MEL,≤8,48,0,48\r\n2021,Melilla,MEL,9-14,3,0,3\r\n2021,Melilla,MEL,15-22,2,0,2\r\n2021,Melilla,MEL,≥23,1,0,1\r\n2022,Melilla,MEL,≤8,66,0,66\r\n2022,Melilla,MEL,9-14,45,0,45\r\n2022,Melilla,MEL,15-22,6,0,6\r\n2022,Melilla,MEL,≥23,0,0,0\r\n2023,Melilla,MEL,≤8,78,0,78\r\n2023,Melilla,MEL,9-14,45,0,45\r\n2023,Melilla,MEL,15-22,5,0,5\r\n2023,Melilla,MEL,≥23,0,0,0\r\n2024,Melilla,MEL,≤8,94,0,94\r\n2024,Melilla,MEL,9-14,54,0,54\r\n2024,Melilla,MEL,15-22,3,0,3\r\n2024,Melilla,MEL,≥23,0,0,0\r\n2025,Melilla,MEL,≤8,93,1,92\r\n2025,Melilla,MEL,9-14,38,0,38\r\n2025,Melilla,MEL,15-22,2,0,2\r\n2025,Melilla,MEL,≥23,1,0,1\r\n","semanas_nacional":"anio,semanas,total,publico,privado\r\n2019,≤8,70370,12068,58302\r\n2019,9-14,23427,1226,22201\r\n2019,15-22,5174,812,4362\r\n2019,≥23,178,92,60\r\n2024,≤8,81314,19208,62106\r\n2024,9-14,20329,2386,17943\r\n2024,15-22,4368,867,3501\r\n2024,≥23,161,102,59\r\n2025,≤8,82279,19919,62360\r\n2025,9-14,21088,2709,18379\r\n2025,15-22,4267,1009,3258\r\n2025,≥23,190,117,73\r\n","indicadores_ccaa":"anio,ccaa,codigo,tasa_ive,ive_farmacologicas,pct_farmacologicas\r\n2024,Andalucía,AND,12.67,2335,11.8\r\n2024,Aragón,ARA,8.15,858,47.09\r\n2024,Asturias,AST,12.89,214,11.34\r\n2024,Canarias,CAN,12.11,1325,25.9\r\n2024,Cantabria,CNT,10.52,856,86.37\r\n2024,Castilla y León,CYL,8.92,772,24.31\r\n2024,Castilla-La Mancha,CLM,9.83,143,3.99\r\n2024,Cataluña,CAT,14.89,12519,57.52\r\n2024,C. de Madrid,MAD,13.56,740,4.07\r\n2024,C. Valenciana,VAL,10.74,4536,45.01\r\n2024,Extremadura,EXT,8.48,195,13.11\r\n2024,Illes Balears,BAL,13.87,2485,74.24\r\n2024,Galicia,GAL,8.78,2485,68.08\r\n2024,La Rioja,RIO,9.15,337,68.21\r\n2024,Navarra,NAV,8.7,778,76.49\r\n2024,País Vasco,EUS,11.84,1798,42.7\r\n2024,Región de Murcia,MUR,12.66,416,11.32\r\n2024,Ceuta,CEU,4.65,0,0\r\n2024,Melilla,MEL,,0,0\r\n2025,Andalucía,AND,13.08,2486,12.22\r\n2025,Aragón,ARA,8.25,876,47.33\r\n2025,Asturias,AST,12.94,240,12.69\r\n2025,Canarias,CAN,11.25,1282,27.05\r\n2025,Cantabria,CNT,10.86,869,85.11\r\n2025,Castilla y León,CYL,9.19,953,29.17\r\n2025,Castilla-La Mancha,CLM,10.29,138,3.68\r\n2025,Cataluña,CAT,14.74,12490,57.31\r\n2025,C. de Madrid,MAD,13.47,673,3.68\r\n2025,C. Valenciana,VAL,11.22,4710,43.94\r\n2025,Extremadura,EXT,8.55,191,12.9\r\n2025,Illes Balears,BAL,13.02,2332,72.5\r\n2025,Galicia,GAL,10.35,3325,77.89\r\n2025,La Rioja,RIO,8.37,365,80.4\r\n2025,Navarra,NAV,9.67,882,77.64\r\n2025,País Vasco,EUS,11.28,1797,44.56\r\n2025,Región de Murcia,MUR,12.5,417,11.45\r\n2025,Ceuta,CEU,1.17,6,30\r\n2025,Melilla,MEL,7.48,0,0\r\n"};
+(function(){
+  var raw={},calcs={},cache={},draws={},params={anio:2025};
+  Object.keys(window.IVE_CSV).forEach(function(id){
+    raw[id]=d3.csvParse(window.IVE_CSV[id].replace(/\r/g,'')).map(function(r){var o={};for(var k in r)o[k]=r[k]===''?null:r[k];return o;});
+  });
+  function get(id){
+    if(id in raw)return {status:'ok',data:raw[id]};
+    var c=calcs[id];if(!c)return {status:'missing',data:[]};
+    if(!(id in cache))cache[id]=c.fn.apply(null,c.inputs.map(function(i){return get(i).data;}));
+    return {status:'ok',data:cache[id]};
+  }
+  function run(name){var f=draws[name];if(!f)return;document.querySelectorAll('[data-draw="'+name+'"]').forEach(function(el){f(el);});}
+  function redrawAll(){Object.keys(draws).forEach(run);}
+  window.dash={
+    colors:['#2A7F81','#8C2A3E','#B5596A'],
+    data:get,
+    calc:function(id,o){calcs[id]=o;delete cache[id];},
+    loader:function(){},
+    params:function(){return Object.assign({},params);},
+    setParams:function(p){Object.assign(params,p);cache={};redrawAll();},
+    resetParams:function(){params={anio:2025};cache={};redrawAll();},
+    draw:function(name,fn){if(fn)draws[name]=fn;run(name);},
+    onData:function(fn){fn();},
+    refresh:function(){}
+  };
+  var t,w=innerWidth;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(redrawAll,150);});
+})();</script>
+<script>(function () {
+  const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' €'] });
+  const fInt = loc.format(',d');
+  const f1 = loc.format(',.1f');
+  const fPct = (v) => (v == null || isNaN(v) ? '—' : f1(v) + ' %');
+  const fSignPct = (v) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + ' %');
+  const fSignPP = (v) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + ' p.p.');
+  const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+  const SEM = ['≤8', '9-14', '15-22', '≥23'];
+  const SEM_LBL = { '≤8': '8 o menos', '9-14': '9 a 14', '15-22': '15 a 22', '≥23': '23 o más' };
+
+  function selYear(serie) {
+    const p = num(dash.params().anio);
+    const years = serie.map((r) => +r.anio);
+    if (p && years.includes(p)) return p;
+    return years.length ? d3.max(years) : 2025;
+  }
+
+  // ---------- calcs ----------
+  dash.calc('serie_anual', {
+    title: 'IVE por año',
+    description: 'Suma de todas las comunidades por año: total, público, privado y % realizado en centros públicos.',
+    inputs: ['totales'],
+    fn: (totales) => d3.rollups(totales, (v) => {
+      const total = d3.sum(v, (r) => +r.total), publico = d3.sum(v, (r) => +r.publico);
+      return { total, publico, privado: total - publico, pct_publico: publico / total * 100 };
+    }, (r) => +r.anio).sort((a, b) => a[0] - b[0]).map(([anio, o]) => ({ anio, ...o })),
+  });
+
+  dash.calc('kpis', {
+    title: 'Indicadores principales',
+    description: 'Cifras del último año del archivo frente al anterior y a 2014.',
+    inputs: ['totales', 'indicadores_ccaa', 'semanas_nacional'],
+    fn: (totales, indicadores, nacional) => {
+      if (!totales.length) return [];
+      const by = d3.rollup(totales, (v) => ({ t: d3.sum(v, (r) => +r.total), p: d3.sum(v, (r) => +r.publico) }), (r) => +r.anio);
+      const years = [...by.keys()].sort((a, b) => a - b);
+      const last = years[years.length - 1], prev = years[years.length - 2], first = years[0];
+      const L = by.get(last), P = by.get(prev), F = by.get(first);
+      const farm = (y) => d3.sum(indicadores.filter((r) => +r.anio === y), (r) => +r.ive_farmacologicas);
+      const farmL = farm(last), farmP = farm(prev);
+      const nat = (s) => { const r = nacional.find((x) => +x.anio === last && x.semanas === s); return r ? +r.publico / +r.total * 100 : null; };
+      return [{
+        anio: last,
+        total: L.t,
+        var_pct: (L.t / P.t - 1) * 100,
+        var_pct_inicio: (L.t / F.t - 1) * 100,
+        pct_publico: L.p / L.t * 100,
+        pct_publico_inicio: F.p / F.t * 100,
+        pp_publico_inicio: L.p / L.t * 100 - F.p / F.t * 100,
+        ive_farmacologicas: farmL,
+        pct_farmacologicas: farmL / L.t * 100,
+        pp_farm: farmP ? farmL / L.t * 100 - farmP / P.t * 100 : null,
+        pct_publico_23: nat('≥23'),
+        pct_publico_8: nat('≤8'),
+      }];
+    },
+  });
+
+  dash.calc('ccaa_anio', {
+    title: 'Indicadores por comunidad del año elegido',
+    description: 'IVE, variación anual, % en centros públicos, tasa y % farmacológicas de cada comunidad en el año elegido.',
+    inputs: ['totales', 'indicadores_ccaa'],
+    fn: (totales, indicadores) => {
+      if (!totales.length) return [];
+      const years = [...new Set(totales.map((r) => +r.anio))];
+      const p = Number(dash.params().anio);
+      const y = years.includes(p) ? p : d3.max(years);
+      return totales.filter((r) => +r.anio === y).map((r) => {
+        const prev = totales.find((x) => +x.anio === y - 1 && x.codigo === r.codigo);
+        const ind = indicadores.find((x) => +x.anio === y && x.codigo === r.codigo);
+        const total = +r.total, publico = +r.publico;
+        return {
+          anio: y, codigo: r.codigo, ccaa: r.ccaa, total, publico, privado: total - publico,
+          pct_publico: total ? publico / total * 100 : null,
+          var_pct: prev && +prev.total ? (total / +prev.total - 1) * 100 : null,
+          tasa_ive: ind ? num(ind.tasa_ive) : null,
+          pct_farmacologicas: ind ? num(ind.pct_farmacologicas) : null,
+        };
+      });
+    },
+  });
+
+  dash.calc('pct_publico_ccaa', {
+    title: '% en centros públicos por comunidad y año',
+    description: 'Porcentaje de IVE realizadas en centros públicos, por comunidad y año.',
+    inputs: ['totales'],
+    fn: (totales) => totales.map((r) => ({ anio: +r.anio, codigo: r.codigo, ccaa: r.ccaa, total: +r.total, pct_publico: +r.total ? +r.publico / +r.total * 100 : null })),
+  });
+
+  dash.calc('gest_pub_nacional', {
+    title: '% en centros públicos por semanas (nacional)',
+    description: 'Porcentaje de IVE en centros públicos por tramo de semanas en 2019 y 2025, según las tablas nacionales del archivo.',
+    inputs: ['semanas_nacional'],
+    fn: (nac) => nac.filter((r) => +r.anio === 2019 || +r.anio === 2025).map((r) => ({ anio: +r.anio, semanas: r.semanas, total: +r.total, publico: +r.publico, pct_publico: +r.publico / +r.total * 100 })),
+  });
+
+  dash.calc('gest_pub_serie', {
+    title: '% en centros públicos por semanas y año',
+    description: 'Suma de comunidades por año y tramo de semanas, con el % realizado en centros públicos.',
+    inputs: ['semanas_ccaa'],
+    fn: (det) => d3.rollups(det, (v) => {
+      const total = d3.sum(v, (r) => +r.total), publico = d3.sum(v, (r) => +r.publico);
+      return { total, publico, pct_publico: total ? publico / total * 100 : null };
+    }, (r) => +r.anio, (r) => r.semanas).flatMap(([anio, g]) => g.map(([semanas, o]) => ({ anio, semanas, ...o })))
+      .sort((a, b) => a.anio - b.anio || SEM.indexOf(a.semanas) - SEM.indexOf(b.semanas)),
+  });
+
+  dash.calc('gest_pub_ccaa', {
+    title: '% en centros públicos por comunidad y semanas',
+    description: 'Para el año elegido, % de IVE en centros públicos de cada comunidad por tramo de semanas.',
+    inputs: ['semanas_ccaa'],
+    fn: (det) => {
+      if (!det.length) return [];
+      const years = [...new Set(det.map((r) => +r.anio))];
+      const p = Number(dash.params().anio);
+      const y = years.includes(p) ? p : d3.max(years);
+      return det.filter((r) => +r.anio === y).map((r) => ({ anio: y, codigo: r.codigo, ccaa: r.ccaa, semanas: r.semanas, total: +r.total, pct_publico: +r.total ? +r.publico / +r.total * 100 : null }));
+    },
+  });
+
+  dash.calc('farm_ccaa', {
+    title: 'IVE farmacológica y % público por comunidad',
+    description: '% de IVE farmacológicas (del archivo) y % realizado en centros públicos, por comunidad, 2024 y 2025.',
+    inputs: ['indicadores_ccaa', 'totales'],
+    fn: (ind, totales) => ind.map((r) => {
+      const t = totales.find((x) => +x.anio === +r.anio && x.codigo === r.codigo);
+      return { anio: +r.anio, codigo: r.codigo, ccaa: r.ccaa, ive_farmacologicas: +r.ive_farmacologicas, pct_farmacologicas: +r.pct_farmacologicas, total: t ? +t.total : null, pct_publico: t && +t.total ? +t.publico / +t.total * 100 : null };
+    }),
+  });
+
+  dash.calc('farm_correlacion', {
+    title: 'Correlación farmacológica / pública',
+    description: 'r de Pearson entre % farmacológicas y % en centros públicos de las comunidades en el último año (excluye Ceuta y Melilla).',
+    inputs: ['indicadores_ccaa', 'totales'],
+    fn: (ind, totales) => {
+      if (!ind.length || !totales.length) return [];
+      const y = d3.max(ind, (r) => +r.anio);
+      const pts = ind.filter((r) => +r.anio === y && r.codigo !== 'CEU' && r.codigo !== 'MEL').map((r) => {
+        const t = totales.find((x) => +x.anio === y && x.codigo === r.codigo);
+        return [+t.publico / +t.total * 100, +r.pct_farmacologicas];
+      });
+      const mx = d3.mean(pts, (d) => d[0]), my = d3.mean(pts, (d) => d[1]);
+      const sxy = d3.sum(pts, (d) => (d[0] - mx) * (d[1] - my));
+      const sxx = d3.sum(pts, (d) => (d[0] - mx) ** 2), syy = d3.sum(pts, (d) => (d[1] - my) ** 2);
+      return [{ anio: y, r: Math.round(sxy / Math.sqrt(sxx * syy) * 100) / 100 }];
+    },
+  });
+
+  // ---------- helpers ----------
+  // Paleta «Burdeos y verde azulado» (artefacto de diseño de Javier)
+  const PAL = { pub: '#2A7F81', priv: '#8C2A3E', farm: '#B5596A', sem: ['#17595E', '#B5596A', '#6FB0AC', '#6D1A2E'], years: ['#6FB0AC', '#17595E'] };
+  const C = () => [PAL.pub, PAL.priv, PAL.farm];
+  const heatColor = d3.scaleLinear().domain([0, 15, 40, 70, 100]).range(['#F1F7F5', '#CFE5E1', '#6FB0AC', '#2A7F81', '#0E3B40']).interpolate(d3.interpolateRgb).clamp(true);
+  function gate(el, ids, h) {
+    const st = ids.map((id) => dash.data(id).status);
+    if (st.some((s) => s === 'loading')) { if (!el.childNodes.length) el.textContent = '—'; return false; }
+    el.classList.remove('dash-skeleton');
+    if (st.some((s) => s === 'error' || s === 'missing')) { el.replaceChildren(); el.textContent = 'No se pudieron cargar los datos de este gráfico.'; return false; }
+    if (st.some((s) => s !== 'ok')) { el.replaceChildren(); el.textContent = '—'; return false; }
+    return true;
+  }
+  function svgIn(el, h, label) {
+    el.replaceChildren();
+    const w = Math.max(280, el.clientWidth || 600);
+    const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', label);
+    return { svg, w };
+  }
+  function tipIn(el) {
+    const t = document.createElement('div');
+    t.className = 'ive-tip'; t.hidden = true; el.appendChild(t);
+    return {
+      show(ev, title, lines) {
+        t.replaceChildren();
+        const b = document.createElement('b'); b.textContent = title; t.appendChild(b);
+        lines.forEach((l) => { const s = document.createElement('span'); s.textContent = l; t.appendChild(s); });
+        t.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        if (x + t.offsetWidth > r.width) x = ev.clientX - r.left - t.offsetWidth - 12;
+        if (x < 0) x = 0;
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+  function textW(svg, s) {
+    const t = svg.append('text').attr('class', 'lbl').text(s);
+    const w = t.node().getComputedTextLength(); t.remove(); return w;
+  }
+  function txt(name, fn) {
+    dash.draw(name, (el) => {
+      const k = dash.data('kpis');
+      if (k.status !== 'ok' || !k.data || !k.data.length) { el.textContent = '—'; return; }
+      el.textContent = fn(k.data[0]);
+    });
+  }
+
+  // legend swatches
+  document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = C()[+s.dataset.sw]; });
+  document.querySelectorAll('[data-sw-sem]').forEach((s) => { s.style.background = PAL.sem[+s.dataset.swSem]; });
+  document.querySelectorAll('[data-sw-year]').forEach((s) => { s.style.background = PAL.years[+s.dataset.swYear]; });
+
+  // ---------- KPI text ----------
+  txt('k_anio', (k) => String(k.anio));
+  txt('k_anio2', (k) => String(k.anio));
+  txt('k_total_txt', (k) => fInt(k.total));
+  txt('k_total', (k) => fInt(k.total));
+  txt('k_var_txt', (k) => fSignPct(k.var_pct));
+  txt('k_var', (k) => fSignPct(k.var_pct));
+  txt('k_var14', (k) => fSignPct(k.var_pct_inicio));
+  txt('k_pub_txt', (k) => fPct(k.pct_publico));
+  txt('k_pub', (k) => fPct(k.pct_publico));
+  txt('k_pub0_txt', (k) => fPct(k.pct_publico_inicio));
+  txt('k_pub0', (k) => fPct(k.pct_publico_inicio));
+  txt('k_pub_pp', (k) => fSignPP(k.pp_publico_inicio));
+  txt('k_pub23', (k) => fPct(k.pct_publico_23));
+  txt('k_pub8', (k) => fPct(k.pct_publico_8));
+  txt('k_farm_txt', (k) => fPct(k.pct_farmacologicas));
+  txt('k_farm', (k) => fPct(k.pct_farmacologicas));
+  txt('k_farm_n', (k) => fInt(k.ive_farmacologicas));
+  txt('k_farm_pp', (k) => fSignPP(k.pp_farm));
+
+  // ---------- year selector ----------
+  dash.draw('sel_anio', (sel) => {
+    const s = dash.data('serie_anual');
+    const rows = s.status === 'ok' && s.data ? s.data : [];
+    sel.replaceChildren(...rows.slice().reverse().map((r) => new Option(String(r.anio), String(r.anio))));
+    if (rows.length) sel.value = String(selYear(rows));
+    sel.onchange = () => dash.setParams({ anio: Number(sel.value) });
+  });
+  ['anio_sel', 'anio_sel2', 'anio_sel3'].forEach((n) => dash.draw(n, (el) => {
+    const s = dash.data('serie_anual');
+    el.textContent = s.status === 'ok' && s.data && s.data.length ? String(selYear(s.data)) : '—';
+  }));
+
+  // ---------- evolución: barras apiladas ----------
+  dash.draw('evol', (el) => {
+    if (!gate(el, ['serie_anual'])) return;
+    const data = dash.data('serie_anual').data;
+    const H = 280, m = { t: 10, r: 8, b: 26, l: 0 };
+    const { svg, w } = svgIn(el, H, 'Barras apiladas con las IVE de cada año de 2014 a 2025, divididas en centros públicos y privados');
+    const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.total) * 1.05]).nice().range([H - m.b, m.t]);
+    m.l = textW(svg, fInt(y.domain()[1])) + 10;
+    const x = d3.scaleBand().domain(data.map((d) => d.anio)).range([m.l, w - m.r]).padding(0.25);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(fInt)).call((g) => g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)'));
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0).tickFormat((d) => (x.bandwidth() < 26 ? "'" + String(d).slice(2) : d)));
+    const tip = tipIn(el);
+    const g = svg.append('g');
+    data.forEach((d) => {
+      const bw = x.bandwidth(), x0 = x(d.anio);
+      g.append('rect').attr('x', x0).attr('width', bw).attr('y', y(d.publico)).attr('height', Math.max(0, y(0) - y(d.publico))).attr('rx', 2).style('fill', C()[0]);
+      g.append('rect').attr('x', x0).attr('width', bw).attr('y', y(d.total)).attr('height', Math.max(0, y(d.publico) - y(d.total) - 2)).attr('rx', 2).style('fill', C()[1]);
+      g.append('rect').attr('x', x0 - x.step() * x.padding() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+        .on('mousemove', (ev) => tip.show(ev, String(d.anio), [`Total: ${fInt(d.total)}`, `Público: ${fInt(d.publico)} (${fPct(d.pct_publico)})`, `Privado: ${fInt(d.privado)}`]))
+        .on('mouseleave', () => tip.hide());
+    });
+  });
+
+  // ---------- evolución: % público ----------
+  dash.draw('evolpct', (el) => {
+    if (!gate(el, ['serie_anual'])) return;
+    const data = dash.data('serie_anual').data;
+    const H = 280, m = { t: 22, r: 40, b: 26, l: 40 };
+    const { svg, w } = svgIn(el, H, 'Línea con el porcentaje de IVE realizadas en centros públicos de 2014 a 2025');
+    const x = d3.scalePoint().domain(data.map((d) => d.anio)).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([0, Math.max(30, d3.max(data, (d) => d.pct_publico) * 1.15)]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat((v) => v + ' %')).call((g) => g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)'));
+    const step = (w - m.l - m.r) / Math.max(1, data.length - 1);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0).tickFormat((d) => (step < 34 ? "'" + String(d).slice(2) : d)));
+    svg.append('path').datum(data).attr('fill', 'none').style('stroke', C()[0]).attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.anio)).y((d) => y(d.pct_publico)));
+    svg.selectAll('circle.pt').data(data).join('circle').attr('class', 'pt').attr('r', 4).attr('cx', (d) => x(d.anio)).attr('cy', (d) => y(d.pct_publico)).style('fill', C()[0]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    const ends = [data[0], data[data.length - 1]];
+    svg.selectAll('text.end').data(ends).join('text').attr('class', 'lbl').attr('x', (d) => x(d.anio)).attr('y', (d) => y(d.pct_publico) - 10).attr('text-anchor', (d, i) => (i ? 'end' : 'start')).text((d) => fPct(d.pct_publico));
+    const tip = tipIn(el);
+    svg.append('rect').attr('x', m.l - step / 2).attr('y', m.t).attr('width', w - m.l - m.r + step).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const px = d3.pointer(ev)[0];
+        const d = data.reduce((a, b) => (Math.abs(x(b.anio) - px) < Math.abs(x(a.anio) - px) ? b : a));
+        tip.show(ev, String(d.anio), [`En centros públicos: ${fPct(d.pct_publico)}`, `${fInt(d.publico)} de ${fInt(d.total)} IVE`]);
+      }).on('mouseleave', () => tip.hide());
+  });
+
+  // ---------- CCAA: barras horizontales ----------
+  dash.draw('ccaa_bar', (el) => {
+    if (!gate(el, ['ccaa_anio'])) return;
+    const data = dash.data('ccaa_anio').data.slice().sort((a, b) => b.total - a.total);
+    const rowH = 22, m = { t: 4, r: 56, b: 4, l: 0 };
+    const H = m.t + m.b + data.length * rowH;
+    const { svg, w } = svgIn(el, H, 'Barras horizontales con las IVE de cada comunidad en el año elegido, divididas en público y privado');
+    m.l = d3.max(data, (d) => textW(svg, d.ccaa)) + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.total) || 1]).range([m.l, w - m.r]);
+    const tip = tipIn(el);
+    data.forEach((d, i) => {
+      const yy = m.t + i * rowH, bh = rowH - 8;
+      svg.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', yy + rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(d.ccaa);
+      const xp = x(d.publico);
+      if (d.publico > 0) svg.append('rect').attr('x', m.l).attr('y', yy + 4).attr('height', bh).attr('width', Math.max(1, xp - m.l)).attr('rx', 2).style('fill', C()[0]);
+      if (d.privado > 0) svg.append('rect').attr('x', d.publico > 0 ? xp + 2 : m.l).attr('y', yy + 4).attr('height', bh).attr('width', Math.max(1, x(d.total) - (d.publico > 0 ? xp + 2 : m.l))).attr('rx', 2).style('fill', C()[1]);
+      svg.append('text').attr('class', 'lbl-m').attr('x', x(d.total) + 6).attr('y', yy + rowH / 2).attr('dy', '0.32em').text(fInt(d.total));
+      svg.append('rect').attr('x', 0).attr('y', yy).attr('width', w).attr('height', rowH).attr('fill', 'transparent')
+        .on('mousemove', (ev) => tip.show(ev, d.ccaa, [`Total: ${fInt(d.total)}`, `Público: ${fInt(d.publico)} (${fPct(d.pct_publico)})`, `Privado: ${fInt(d.privado)}`]))
+        .on('mouseleave', () => tip.hide());
+    });
+  });
+
+  // ---------- CCAA: tabla ----------
+  dash.draw('ccaa_tabla', (tb) => {
+    const s = dash.data('ccaa_anio');
+    tb.replaceChildren();
+    if (s.status !== 'ok' || !s.data) return;
+    s.data.slice().sort((a, b) => b.total - a.total).forEach((d) => {
+      const tr = document.createElement('tr'); tr.dataset.key = d.codigo;
+      [d.ccaa, fInt(d.total), fSignPct(d.var_pct), fPct(d.pct_publico), d.tasa_ive == null ? '—' : f1(d.tasa_ive), fPct(d.pct_farmacologicas)].forEach((v) => {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+
+  // ---------- heatmap genérico ----------
+  function heat(el, rows, cols, get, label, colLabel, tipLines, cellText) {
+    const rowH = 24, m = { t: 22, r: 4, b: 4, l: 0 };
+    const H = m.t + m.b + rows.length * rowH;
+    const { svg, w } = svgIn(el, H, label);
+    m.l = d3.max(rows, (r) => textW(svg, r.ccaa)) + 10;
+    const x = d3.scaleBand().domain(cols).range([m.l, w - m.r]).paddingInner(0.06);
+    const cw = x.bandwidth();
+    svg.selectAll('text.col').data(cols).join('text').attr('class', 'lbl-m').attr('x', (c) => x(c) + cw / 2).attr('y', 14).attr('text-anchor', 'middle').text((c) => colLabel(c, cw));
+    const tip = tipIn(el);
+    rows.forEach((r, i) => {
+      const yy = m.t + i * rowH;
+      svg.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', yy + rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.ccaa);
+      cols.forEach((c) => {
+        const d = get(r.codigo, c);
+        const v = d ? d.pct_publico : null;
+        const rect = svg.append('rect').attr('x', x(c)).attr('y', yy + 1).attr('width', cw).attr('height', rowH - 2).attr('rx', 3);
+        if (v == null) rect.attr('fill', 'none').attr('stroke', 'var(--color-border-line)');
+        else rect.style('fill', heatColor(v));
+        const t = cellText(d, cw);
+        if (t) svg.append('text').attr('class', 'lbl').attr('x', x(c) + cw / 2).attr('y', yy + rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'middle')
+          .style('fill', v != null && v > 45 ? '#ffffff' : '#1E1A1C').style('pointer-events', 'none').text(t);
+        rect.on('mousemove', (ev) => tip.show(ev, r.ccaa, tipLines(c, d))).on('mouseleave', () => tip.hide());
+      });
+    });
+  }
+
+  dash.draw('heat_pub', (el) => {
+    if (!gate(el, ['pct_publico_ccaa'])) return;
+    const data = dash.data('pct_publico_ccaa').data;
+    const years = [...new Set(data.map((d) => d.anio))].sort((a, b) => a - b);
+    const rows = d3.groups(data, (d) => d.codigo).map(([codigo, v]) => ({ codigo, ccaa: v[0].ccaa, last: v.find((x) => x.anio === years[years.length - 1]) }))
+      .sort((a, b) => (b.last ? b.last.pct_publico : 0) - (a.last ? a.last.pct_publico : 0));
+    const idx = new Map(data.map((d) => [d.codigo + '|' + d.anio, d]));
+    heat(el, rows, years, (c, y) => idx.get(c + '|' + y),
+      'Mapa de calor del porcentaje de IVE en centros públicos por comunidad y año, de 2014 a 2025',
+      (y, cw) => (cw < 34 ? "'" + String(y).slice(2) : String(y)),
+      (y, d) => [String(y), d ? `En centros públicos: ${fPct(d.pct_publico)}` : 'Sin datos', d ? `Total IVE: ${fInt(d.total)}` : ''],
+      (d, cw) => (d && d.pct_publico != null && cw >= 30 ? (d.pct_publico < 0.5 && d.pct_publico > 0 ? '<1' : String(Math.round(d.pct_publico))) : ''));
+  });
+
+  dash.draw('gest_heat', (el) => {
+    if (!gate(el, ['gest_pub_ccaa'])) return;
+    const data = dash.data('gest_pub_ccaa').data;
+    const idx = new Map(data.map((d) => [d.codigo + '|' + d.semanas, d]));
+    const rows = d3.groups(data, (d) => d.codigo).map(([codigo, v]) => {
+      const t = d3.sum(v, (x) => x.total), p = d3.sum(v, (x) => x.total * (x.pct_publico || 0) / 100);
+      return { codigo, ccaa: v[0].ccaa, share: t ? p / t : 0 };
+    }).sort((a, b) => b.share - a.share);
+    heat(el, rows, SEM, (c, s) => idx.get(c + '|' + s),
+      'Mapa de calor del porcentaje de IVE en centros públicos por comunidad y tramo de semanas de gestación en el año elegido',
+      (s, cw) => (cw < 70 ? s : SEM_LBL[s] + ' sem.'),
+      (s, d) => [SEM_LBL[s] + ' semanas', d && d.total ? `En centros públicos: ${fPct(d.pct_publico)}` : 'Sin IVE en este tramo', d ? `IVE en el tramo: ${fInt(d.total)}` : ''],
+      (d, cw) => {
+        if (!d || !d.total) return cw >= 30 ? 'sin casos' : '';
+        const p = d.pct_publico < 0.5 && d.pct_publico > 0 ? '<1' : String(Math.round(d.pct_publico));
+        return cw >= 80 ? `${p} % (${fInt(d.total)})` : cw >= 30 ? p : '';
+      });
+  });
+
+  // ---------- edad gestacional nacional ----------
+  dash.draw('gest_nac', (el) => {
+    if (!gate(el, ['gest_pub_nacional'])) return;
+    const data = dash.data('gest_pub_nacional').data;
+    const years = [...new Set(data.map((d) => d.anio))].sort((a, b) => a - b);
+        const H = 280, m = { t: 20, r: 8, b: 26, l: 40 };
+    const { svg, w } = svgIn(el, H, 'Barras agrupadas con el porcentaje de IVE en centros públicos por tramo de semanas en 2019 y 2025');
+    const x0 = d3.scaleBand().domain(SEM).range([m.l, w - m.r]).padding(0.2);
+    const x1 = d3.scaleBand().domain(years).range([0, x0.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat((v) => v + ' %')).call((g) => g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickSizeOuter(0).tickFormat((s) => (x0.bandwidth() > 70 ? SEM_LBL[s] + ' sem.' : s)));
+    const tip = tipIn(el);
+    data.forEach((d) => {
+      const i = years.indexOf(d.anio), xx = x0(d.semanas) + x1(d.anio);
+      svg.append('rect').attr('x', xx).attr('width', x1.bandwidth()).attr('y', y(d.pct_publico)).attr('height', y(0) - y(d.pct_publico)).attr('rx', 2).style('fill', PAL.years[i % PAL.years.length])
+        .on('mousemove', (ev) => tip.show(ev, `${SEM_LBL[d.semanas]} semanas, ${d.anio}`, [`En centros públicos: ${fPct(d.pct_publico)}`, `${fInt(d.publico)} de ${fInt(d.total)} IVE`]))
+        .on('mouseleave', () => tip.hide());
+      if (x1.bandwidth() >= 22) svg.append('text').attr('class', 'lbl-m').attr('x', xx + x1.bandwidth() / 2).attr('y', y(d.pct_publico) - 4).attr('text-anchor', 'middle').style('pointer-events', 'none').text(Math.round(d.pct_publico));
+    });
+  });
+
+  // ---------- edad gestacional serie ----------
+  dash.draw('gest_serie', (el) => {
+    if (!gate(el, ['gest_pub_serie'])) return;
+    const data = dash.data('gest_pub_serie').data;
+    const years = [...new Set(data.map((d) => d.anio))].sort((a, b) => a - b);
+    const H = 280, m = { t: 12, r: 70, b: 26, l: 40 };
+    const { svg, w } = svgIn(el, H, 'Líneas con el porcentaje de IVE en centros públicos por tramo de semanas de 2014 a 2025');
+    const x = d3.scalePoint().domain(years).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat((v) => v + ' %')).call((g) => g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)'));
+    const step = (w - m.l - m.r) / Math.max(1, years.length - 1);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0).tickFormat((d) => (step < 34 ? "'" + String(d).slice(2) : d)));
+    const series = SEM.map((s, i) => ({ s, i, v: data.filter((d) => d.semanas === s) }));
+    series.forEach(({ s, i, v }) => {
+      svg.append('path').datum(v).attr('fill', 'none').style('stroke', PAL.sem[i]).attr('stroke-width', 2).attr('d', d3.line().defined((d) => d.pct_publico != null).x((d) => x(d.anio)).y((d) => y(d.pct_publico)));
+    });
+    // etiquetas finales sin solaparse
+    const ends = series.map(({ s, i, v }) => ({ s, i, d: v[v.length - 1], y: y(v[v.length - 1].pct_publico) })).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 14) ends[k].y = ends[k - 1].y + 14;
+    ends.forEach((e) => {
+      svg.append('circle').attr('cx', x(e.d.anio)).attr('cy', y(e.d.pct_publico)).attr('r', 4).style('fill', PAL.sem[e.i]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+      svg.append('text').attr('class', 'lbl').attr('x', x(e.d.anio) + 8).attr('y', e.y).attr('dy', '0.32em').text(`${e.s} · ${Math.round(e.d.pct_publico)} %`);
+    });
+    const tip = tipIn(el);
+    svg.append('rect').attr('x', m.l - step / 2).attr('y', m.t).attr('width', w - m.l - m.r + step).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const px = d3.pointer(ev)[0];
+        const yr = years.reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
+        tip.show(ev, String(yr), SEM.map((s) => { const d = data.find((r) => r.anio === yr && r.semanas === s); return `${SEM_LBL[s]} sem.: ${d ? fPct(d.pct_publico) : '—'} (${d ? fInt(d.total) : '—'} IVE)`; }));
+      }).on('mouseleave', () => tip.hide());
+  });
+
+  // ---------- farmacológica: barras ----------
+  dash.draw('farm_bar', (el) => {
+    if (!gate(el, ['farm_ccaa'])) return;
+    const all = dash.data('farm_ccaa').data;
+    const last = d3.max(all, (d) => d.anio);
+    const data = all.filter((d) => d.anio === last).sort((a, b) => b.pct_farmacologicas - a.pct_farmacologicas);
+    const prev = new Map(all.filter((d) => d.anio === last - 1).map((d) => [d.codigo, d]));
+    const rowH = 22, m = { t: 4, r: 52, b: 4, l: 0 };
+    const H = m.t + m.b + data.length * rowH;
+    const { svg, w } = svgIn(el, H, 'Barras horizontales con el porcentaje de IVE farmacológicas por comunidad en 2025, con una marca para 2024');
+    m.l = d3.max(data, (d) => textW(svg, d.ccaa)) + 10;
+    const x = d3.scaleLinear().domain([0, 100]).range([m.l, w - m.r]);
+    const tip = tipIn(el);
+    data.forEach((d, i) => {
+      const yy = m.t + i * rowH, p = prev.get(d.codigo);
+      svg.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', yy + rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(d.ccaa);
+      svg.append('rect').attr('x', m.l).attr('y', yy + 4).attr('height', rowH - 8).attr('width', Math.max(d.pct_farmacologicas > 0 ? 1 : 0, x(d.pct_farmacologicas) - m.l)).attr('rx', 2).style('fill', C()[2]);
+      if (p) svg.append('line').attr('x1', x(p.pct_farmacologicas)).attr('x2', x(p.pct_farmacologicas)).attr('y1', yy + 2).attr('y2', yy + rowH - 2).attr('stroke', 'var(--color-fg)').attr('stroke-width', 2);
+      svg.append('text').attr('class', 'lbl-m').attr('x', Math.max(x(d.pct_farmacologicas), p ? x(p.pct_farmacologicas) : 0) + 6).attr('y', yy + rowH / 2).attr('dy', '0.32em').text(fPct(d.pct_farmacologicas));
+      svg.append('rect').attr('x', 0).attr('y', yy).attr('width', w).attr('height', rowH).attr('fill', 'transparent')
+        .on('mousemove', (ev) => tip.show(ev, d.ccaa, [`${last}: ${fPct(d.pct_farmacologicas)} (${fInt(d.ive_farmacologicas)} IVE)`, p ? `${last - 1}: ${fPct(p.pct_farmacologicas)} (${fInt(p.ive_farmacologicas)} IVE)` : `${last - 1}: —`]))
+        .on('mouseleave', () => tip.hide());
+    });
+  });
+
+  // ---------- farmacológica vs público ----------
+  dash.draw('farm_scatter', (el) => {
+    if (!gate(el, ['farm_ccaa'])) return;
+    const all = dash.data('farm_ccaa').data;
+    const last = d3.max(all, (d) => d.anio);
+    const data = all.filter((d) => d.anio === last && d.pct_publico != null);
+    const H = 400, m = { t: 12, r: 16, b: 40, l: 44 };
+    const { svg, w } = svgIn(el, H, 'Gráfico de dispersión: porcentaje de IVE farmacológicas frente a porcentaje en centros públicos por comunidad en 2025');
+    const x = d3.scaleLinear().domain([0, 100]).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat((v) => v + ' %')).call((g) => g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => v + ' %'));
+    svg.append('text').attr('class', 'lbl-m').attr('x', w - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('% en centros públicos →');
+    svg.append('text').attr('class', 'lbl-m').attr('x', m.l + 4).attr('y', m.t + 10).text('↑ % farmacológicas');
+    const tip = tipIn(el);
+    svg.selectAll('circle.d').data(data).join('circle').attr('class', 'd').attr('r', 6).attr('cx', (d) => x(d.pct_publico)).attr('cy', (d) => y(d.pct_farmacologicas))
+      .style('fill', C()[2]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('mousemove', (ev, d) => tip.show(ev, d.ccaa, [`Farmacológicas: ${fPct(d.pct_farmacologicas)}`, `En centros públicos: ${fPct(d.pct_publico)}`, `Total IVE: ${fInt(d.total)}`]))
+      .on('mouseleave', () => tip.hide());
+    // etiquetas con código, evitando solapes simples
+    const placed = [];
+    data.slice().sort((a, b) => b.total - a.total).forEach((d) => {
+      const cx = x(d.pct_publico), cy = y(d.pct_farmacologicas);
+      const opts = [[9, 4, 'start'], [-9, 4, 'end'], [0, -10, 'middle'], [0, 16, 'middle']];
+      for (const [dx, dy, an] of opts) {
+        const tw = 26, lx = an === 'start' ? cx + dx : an === 'end' ? cx + dx - tw : cx - tw / 2, ly = cy + dy - 9;
+        if (!placed.some((p) => lx < p[0] + p[2] && lx + tw > p[0] && ly < p[1] + 11 && ly + 11 > p[1])) {
+          placed.push([lx, ly, tw]);
+          svg.append('text').attr('class', 'lbl-m').attr('x', cx + dx).attr('y', cy + dy).attr('text-anchor', an).style('pointer-events', 'none').text(d.codigo);
+          break;
+        }
+      }
+    });
+  });
+
+  dash.draw('farm_r', (el) => {
+    const s = dash.data('farm_correlacion');
+    el.textContent = s.status === 'ok' && s.data && s.data.length ? loc.format(',.2f')(s.data[0].r) : '—';
+  });
+})();
+</script>
+</body>
+</html>

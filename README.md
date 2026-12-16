@@ -35,6 +35,12 @@ Domains & Routes → Add → Custom domain** → `actividadses.padillabernaldez.
 
 Los datos son una foto fija de la hoja de agenda; para actualizarlos hay que volver a generar la página.
 
+## Interrupción Voluntaria del Embarazo en España (/proyectos/ive/)
+
+El cuadro de mandos de IVE 2014-2025 está en `public/proyectos/ive/`: una página estática con los datos agregados
+por comunidad y año (los cuatro CSV del panel original van dentro de la página) y los gráficos del panel. El selector
+de año funciona en el navegador. Para actualizar los datos hay que volver a generar la página.
+
 ## Añadir un proyecto
 
 Lo más sencillo, sin instalar nada, es hacerlo desde la web de GitHub:
